@@ -14,7 +14,7 @@ class ApprovalServicesController extends Controller
      */
     public function index()
     {
-        //
+        return view('approval-services');
     }
 
     /**

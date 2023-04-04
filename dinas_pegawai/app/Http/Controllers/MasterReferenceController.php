@@ -14,7 +14,7 @@ class MasterReferenceController extends Controller
      */
     public function index()
     {
-        //
+        return view('reference');
     }
 
     /**

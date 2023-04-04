@@ -20,9 +20,10 @@ use App\Http\Controllers\ApprovalServicesController;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Route::get('/', function () {
+//     return view('welcome');
+// });
+
 Route::get('/reset', function() {
     $status1 = Artisan::call('route:clear');
     $status2 = Artisan::call('config:clear');
@@ -33,6 +34,8 @@ Route::get('/reset', function() {
         ->back()
         ->with('info', 'Data Cache telah dibersihkan.');
 });
+
+Auth::routes();
 /* Login & Logout */
 Route::controller(LoginController::class)->group(function () {
     Route::get('/auth-login', 'index')
@@ -49,7 +52,7 @@ Route::controller(LoginController::class)->group(function () {
         ->middleware('guest');
     Route::post('/auth-register', 'register')->name('register');
 }); */
-Route::middleware(['auth'])->group(function () {
+// Route::middleware(['auth'])->group(function () {
     /* Home */
     Route::controller(HomeController::class)->group(function () {
         Route::get('/', 'index')->name('home');
@@ -104,5 +107,4 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/perdinasan/approval/fetch/{id}', 'fetch_approval_perdinasan')->name('fetch-approval-perdinasan');
         Route::get('/perdinasan/approval/action/{id}', 'action_approval_perdinasan')->name('action-approval-perdinasan');
     });
-});
-
+//});
