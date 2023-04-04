@@ -1,7 +1,14 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\HistoryController;
+use App\Http\Controllers\MasterLocationController;
+use App\Http\Controllers\MasterEmployeeController;
+use App\Http\Controllers\MasterReferenceController;
+use App\Http\Controllers\ServicesController;
+use App\Http\Controllers\ApprovalServicesController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -36,12 +43,12 @@ Route::controller(LoginController::class)->group(function () {
     Route::get('/reset-auth-logout', 'password_reset_logout')->name('reset-auth-logout');
 });
 /* Register */
-Route::controller(RegisterController::class)->group(function () {
+/* Route::controller(RegisterController::class)->group(function () {
     Route::get('/auth-register', 'index')
         ->name('auth-register')
         ->middleware('guest');
     Route::post('/auth-register', 'register')->name('register');
-});
+}); */
 Route::middleware(['auth'])->group(function () {
     /* Home */
     Route::controller(HomeController::class)->group(function () {
@@ -90,7 +97,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/perdinasan/delete/{id}', 'delete_perdinasan')->name('delete-perdinasan');
     });
     /* Approval Services / Approval Dinas */
-    Route::controller(ServicesController::class)->group(function () {
+    Route::controller(ApprovalServicesController::class)->group(function () {
         Route::get('/perdinasan/approval', 'index')->name('approval-perdinasan');
         Route::get('/perdinasan/approval/all', 'all_approval_perdinasan')->name('all-approval-perdinasan');
         Route::get('/perdinasan/approval/count', 'count_approval_perdinasan')->name('count-approval-perdinasan');
