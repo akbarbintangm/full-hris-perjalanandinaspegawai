@@ -41,7 +41,7 @@ Route::controller(LoginController::class)->group(function () {
     Route::get('/auth-login', 'index')
         ->name('auth-login')
         ->middleware('guest');
-    Route::post('/auth-login', 'login')->name('auth');
+    Route::post('/auth-login', 'login')->name('auth-login');
     Route::get('/auth-logout', 'logout')->name('auth-logout');
     Route::get('/reset-auth-logout', 'password_reset_logout')->name('reset-auth-logout');
 });
@@ -52,10 +52,10 @@ Route::controller(LoginController::class)->group(function () {
         ->middleware('guest');
     Route::post('/auth-register', 'register')->name('register');
 }); */
-// Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth'])->group(function () {
     /* Home */
     Route::controller(HomeController::class)->group(function () {
-        Route::get('/', 'index')->name('home');
+        // Route::get('/', 'index')->name('home');
         Route::get('/dashboard', 'index')->name('dashboard');
     });
     /* Log Activity */
@@ -107,4 +107,4 @@ Route::controller(LoginController::class)->group(function () {
         Route::get('/perdinasan/approval/fetch/{id}', 'fetch_approval_perdinasan')->name('fetch-approval-perdinasan');
         Route::get('/perdinasan/approval/action/{id}', 'action_approval_perdinasan')->name('action-approval-perdinasan');
     });
-//});
+});

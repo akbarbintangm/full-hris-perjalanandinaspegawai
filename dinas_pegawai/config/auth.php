@@ -35,7 +35,7 @@ return [
     |
     */
 
-    /* 'guards' => [
+    'guards' => [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
@@ -46,34 +46,7 @@ return [
             'provider' => 'users',
             'hash' => false,
         ],
-    ], */
-
-    'guards' => [
-        'web' => [
-            'driver' => 'session',
-            'provider' => 'users',
-        ],
-
-        'api' => [
-            'driver' => 'token',
-            'provider' => 'api',
-        ],
     ],
-
-    'providers' => [
-        'api' => [
-            'driver' => 'api',
-            'model' => App\Models\User::class,
-        ],
-
-        'users' => [
-            'driver' => 'api',
-            'endpoint' => 'http://libra.akhdani.net:54125/api',
-            'model' => App\Models\User::class,
-        ],
-
-    ],
-
 
     /*
     |--------------------------------------------------------------------------
@@ -92,17 +65,17 @@ return [
     |
     */
 
-    /* 'providers' => [
+    'providers' => [
         'users' => [
             'driver' => 'eloquent',
             'model' => App\Models\User::class,
         ],
 
-        'users' => [
-            'driver' => 'database',
-            'table' => 'users',
-        ],
-    ], */
+        // 'users' => [
+        //     'driver' => 'database',
+        //     'table' => 'users',
+        // ],
+    ],
 
     /*
     |--------------------------------------------------------------------------
