@@ -26,7 +26,7 @@
 				</li>
 				<li class="nav-item d-flex align-items-center px-3">
 					<a class="nav-link p-0 text-white" href="javascript:;">
-						<i class="fa fa-cog fixed-plugin-button-nav cursor-pointer"></i>
+						<i class="ni ni-atom fixed-plugin-button-nav cursor-pointer"></i>
 					</a>
 				</li>
 				<li class="nav-item dropdown pe-2 d-flex align-items-center">

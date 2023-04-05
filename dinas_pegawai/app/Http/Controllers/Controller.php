@@ -10,4 +10,17 @@ use Illuminate\Routing\Controller as BaseController;
 class Controller extends BaseController
 {
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
+
+    public $apiBaseUrl;
+    public $loginEndPoint;
+
+    public function __construct()
+    {
+        $this->apiBaseUrl = rtrim(env('API_BASE_URL'), '/');
+        $this->loginEndPoint = implode('/', [$this->apiBaseUrl, 'auth', 'login']);
+        $this->locationEndPoint = implode('/', [$this->apiBaseUrl, 'master', 'lokasi', 'list']);
+        $this->staffEndPoint = implode('/', [$this->apiBaseUrl, 'master', 'pegawai', 'list']);
+        $this->servicesEndPoint = implode('/', [$this->apiBaseUrl, 'trx', 'perdin', 'list']);
+    }
+
 }

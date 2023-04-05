@@ -63,27 +63,7 @@
                         type="checkbox">
                 </div>
             </div>
-            <a class="btn bg-gradient-dark w-100" href="https://www.creative-tim.com/product/argon-dashboard">Free
-                Download</a>
-            <a class="btn btn-outline-dark w-100"
-                href="https://www.creative-tim.com/learning-lab/bootstrap/license/argon-dashboard">View
-                documentation</a>
-            <div class="w-100 text-center">
-                <a aria-label="Star creativetimofficial/argon-dashboard on GitHub" class="github-button"
-                    data-icon="octicon-star" data-show-count="true" data-size="large"
-                    href="https://github.com/creativetimofficial/argon-dashboard">Star</a>
-                <h6 class="mt-3">Thank you for sharing!</h6>
-                <a class="btn btn-dark me-2 mb-0"
-                    href="https://twitter.com/intent/tweet?text=Check%20Argon%20Dashboard%20made%20by%20%40CreativeTim%20%23webdesign%20%23dashboard%20%23bootstrap5&amp;url=https%3A%2F%2Fwww.creative-tim.com%2Fproduct%2Fargon-dashboard"
-                    target="_blank">
-                    <i aria-hidden="true" class="fab fa-twitter me-1"></i> Tweet
-                </a>
-                <a class="btn btn-dark me-2 mb-0"
-                    href="https://www.facebook.com/sharer/sharer.php?u=https://www.creative-tim.com/product/argon-dashboard"
-                    target="_blank">
-                    <i aria-hidden="true" class="fab fa-facebook-square me-1"></i> Share
-                </a>
-            </div>
+            <a class="btn bg-gradient-dark w-100" href="{{ route('auth-logout') }}">Account Logout</a>
         </div>
     </div>
 </div>

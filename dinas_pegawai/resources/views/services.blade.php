@@ -1,418 +1,465 @@
 @extends('layouts.app')
 
 @section('title-page')
-Jadwal Dinas
+	Jadwal Dinas
 @endsection
 
 @section('dinas-link')
-active
+	active
+@endsection
+
+@section('meta-link')
+	<link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+	<link href="https://cdn.jsdelivr.net/npm/select2-bootstrap-5-theme@1.3.0/dist/select2-bootstrap-5-theme.min.css" rel="stylesheet" />
+	<link href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" rel="stylesheet">
 @endsection
 
 @section('body')
-<div class="min-height-300 bg-primary position-absolute w-100"></div>
-@include('layouts.sidebar')
-<main class="main-content position-relative border-radius-lg">
-    {{-- Navbar --}}
-    @include('layouts.navbar')
-    {{-- End Navbar --}}
-    <div class="container-fluid py-4">
-        {{-- Content --}}
-        <div class="row">
-            <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-                <div class="card">
-                    <div class="card-body p-3">
-                        <div class="row">
-                            <div class="col-8">
-                                <div class="numbers">
-                                    <p class="text-uppercase font-weight-bold mb-0 text-sm">Today's Money</p>
-                                    <h5 class="font-weight-bolder">
-                                        $53,000
-                                    </h5>
-                                    <p class="mb-0">
-                                        <span class="text-success font-weight-bolder text-sm">+55%</span>
-                                        since yesterday
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-4 text-end">
-                                <div
-                                    class="icon icon-shape bg-gradient-primary shadow-primary rounded-circle text-center">
-                                    <i aria-hidden="true" class="ni ni-money-coins text-lg opacity-10"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-                <div class="card">
-                    <div class="card-body p-3">
-                        <div class="row">
-                            <div class="col-8">
-                                <div class="numbers">
-                                    <p class="text-uppercase font-weight-bold mb-0 text-sm">Today's Users</p>
-                                    <h5 class="font-weight-bolder">
-                                        2,300
-                                    </h5>
-                                    <p class="mb-0">
-                                        <span class="text-success font-weight-bolder text-sm">+3%</span>
-                                        since last week
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-4 text-end">
-                                <div
-                                    class="icon icon-shape bg-gradient-danger shadow-danger rounded-circle text-center">
-                                    <i aria-hidden="true" class="ni ni-world text-lg opacity-10"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
-                <div class="card">
-                    <div class="card-body p-3">
-                        <div class="row">
-                            <div class="col-8">
-                                <div class="numbers">
-                                    <p class="text-uppercase font-weight-bold mb-0 text-sm">New Clients</p>
-                                    <h5 class="font-weight-bolder">
-                                        +3,462
-                                    </h5>
-                                    <p class="mb-0">
-                                        <span class="text-danger font-weight-bolder text-sm">-2%</span>
-                                        since last quarter
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-4 text-end">
-                                <div
-                                    class="icon icon-shape bg-gradient-success shadow-success rounded-circle text-center">
-                                    <i aria-hidden="true" class="ni ni-paper-diploma text-lg opacity-10"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-xl-3 col-sm-6">
-                <div class="card">
-                    <div class="card-body p-3">
-                        <div class="row">
-                            <div class="col-8">
-                                <div class="numbers">
-                                    <p class="text-uppercase font-weight-bold mb-0 text-sm">Sales</p>
-                                    <h5 class="font-weight-bolder">
-                                        $103,430
-                                    </h5>
-                                    <p class="mb-0">
-                                        <span class="text-success font-weight-bolder text-sm">+5%</span> than
-                                        last month
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-4 text-end">
-                                <div
-                                    class="icon icon-shape bg-gradient-warning shadow-warning rounded-circle text-center">
-                                    <i aria-hidden="true" class="ni ni-cart text-lg opacity-10"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row mt-4">
-            <div class="col-lg-7 mb-lg-0 mb-4">
-                <div class="card z-index-2 h-100">
-                    <div class="card-header bg-transparent pb-0 pt-3">
-                        <h6 class="text-capitalize">Sales overview</h6>
-                        <p class="mb-0 text-sm">
-                            <i class="fa fa-arrow-up text-success"></i>
-                            <span class="font-weight-bold">4% more</span> in 2021
-                        </p>
-                    </div>
-                    <div class="card-body p-3">
-                        <div class="chart">
-                            <canvas class="chart-canvas" height="300" id="chart-line"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-5">
-                <div class="card card-carousel h-100 overflow-hidden p-0">
-                    <div class="carousel slide h-100" data-bs-ride="carousel" id="carouselExampleCaptions">
-                        <div class="carousel-inner border-radius-lg h-100">
-                            <div class="carousel-item h-100 active"
-                                style="background-image: url('{{ asset('assets/img/carousel-1.jpg') }}'); background-size: cover;">
-                                <div class="carousel-caption d-none d-md-block start-0 ms-5 bottom-0 text-start">
-                                    <div class="icon icon-shape icon-sm border-radius-md mb-3 bg-white text-center">
-                                        <i class="ni ni-camera-compact text-dark opacity-10"></i>
-                                    </div>
-                                    <h5 class="mb-1 text-white">Get started with Argon</h5>
-                                    <p>There’s nothing I really wanted to do in life that I wasn’t able to get
-                                        good at.</p>
-                                </div>
-                            </div>
-                            <div class="carousel-item h-100"
-                                style="background-image: url('{{ asset('assets/img/carousel-2.jpg') }}'); background-size: cover;">
-                                <div class="carousel-caption d-none d-md-block start-0 ms-5 bottom-0 text-start">
-                                    <div class="icon icon-shape icon-sm border-radius-md mb-3 bg-white text-center">
-                                        <i class="ni ni-bulb-61 text-dark opacity-10"></i>
-                                    </div>
-                                    <h5 class="mb-1 text-white">Faster way to create web pages</h5>
-                                    <p>That’s my skill. I’m not really specifically talented at anything except
-                                        for the ability to learn.</p>
-                                </div>
-                            </div>
-                            <div class="carousel-item h-100"
-                                style="background-image: url('{{ asset('assets/img/carousel-3.jpg') }}'); background-size: cover;">
-                                <div class="carousel-caption d-none d-md-block start-0 ms-5 bottom-0 text-start">
-                                    <div class="icon icon-shape icon-sm border-radius-md mb-3 bg-white text-center">
-                                        <i class="ni ni-trophy text-dark opacity-10"></i>
-                                    </div>
-                                    <h5 class="mb-1 text-white">Share with us your design tips!</h5>
-                                    <p>Don’t be afraid to be wrong because you can’t learn anything from a
-                                        compliment.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="carousel-control-prev me-3 w-5" data-bs-slide="prev"
-                            data-bs-target="#carouselExampleCaptions" type="button">
-                            <span aria-hidden="true" class="carousel-control-prev-icon"></span>
-                            <span class="visually-hidden">Previous</span>
-                        </button>
-                        <button class="carousel-control-next me-3 w-5" data-bs-slide="next"
-                            data-bs-target="#carouselExampleCaptions" type="button">
-                            <span aria-hidden="true" class="carousel-control-next-icon"></span>
-                            <span class="visually-hidden">Next</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        {{-- <div class="row mt-4">
-				<div class="col-lg-7 mb-lg-0 mb-4">
-					<div class="card">
-						<div class="card-header p-3 pb-0">
-							<div class="d-flex justify-content-between">
-								<h6 class="mb-2">Sales by Country</h6>
+	<div class="min-height-300 bg-primary position-absolute w-100"></div>
+	@include('layouts.sidebar')
+	<main class="main-content {{-- position-relative --}} border-radius-lg">
+		{{-- Navbar --}}
+		@include('layouts.navbar')
+		{{-- End Navbar --}}
+		<div class="container-fluid py-4">
+			{{-- Content --}}
+			<div class="row">
+				<div class="col-xl">
+					<button class="btn btn-default text-dark" data-bs-target="#modalShow" data-bs-toggle="modal" type="button"><i class="fa fa-plus"></i> Tambah Jadwal Dinas</button>
+				</div>
+			</div>
+			<div class="row mt-4">
+				<div class="col-xl">
+					<div class="card vh-100 p-3">
+						<div class="table-responsive">
+							<button class="btn btn-primary text-light" data-bs-target="#modalShow" data-bs-toggle="modal" type="button"><i class="fa fa-plus"></i> Tambah Jadwal Dinas</button>
+							<table class="align-items-center mb-0 table">
+								<thead>
+									<tr>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">No.
+										</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Kota</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Tanggal</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Keterangan</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Status</th>
+									</tr>
+								</thead>
+								<tbody></tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+			@include('layouts.footer')
+		</div>
+	</main>
+	<div aria-hidden="true" aria-labelledby="modalShowLabel" class="modal fade" id="modalShow" role="dialog">
+		<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="modalShowLabel">
+						Form Perdinasan :
+						<b class="city-name"></b>
+						{{-- <div class="spinner-border text-primary" role="status">
+							<span class="visually-hidden">Loading...</span>
+						</div> --}}
+					</h5>
+					<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body">
+					<form action="" enctype="multipart/form-data" method="POST">
+						<div class="row">
+							<label class="form-label">Nama Pegawai</label>
+							<div class="col-lg">
+								<div class="form-control-wrap">
+									<select class="form-control staff-select" data-search="on" required></select>
+								</div>
 							</div>
 						</div>
-						<div class="table-responsive">
-							<table class="align-items-center table">
-								<tbody>
-									<tr>
-										<td class="w-30">
-											<div class="d-flex align-items-center px-2 py-1">
-												<div>
-													<img alt="Country flag" src="{{ asset('assets/img/icons/flags/US.png') }}">
-    </div>
-    <div class="ms-4">
-        <p class="font-weight-bold mb-0 text-xs">Country:</p>
-        <h6 class="mb-0 text-sm">United States</h6>
-    </div>
-    </div>
-    </td>
-    <td>
-        <div class="text-center">
-            <p class="font-weight-bold mb-0 text-xs">Sales:</p>
-            <h6 class="mb-0 text-sm">2500</h6>
-        </div>
-    </td>
-    <td>
-        <div class="text-center">
-            <p class="font-weight-bold mb-0 text-xs">Value:</p>
-            <h6 class="mb-0 text-sm">$230,900</h6>
-        </div>
-    </td>
-    <td class="align-middle text-sm">
-        <div class="col text-center">
-            <p class="font-weight-bold mb-0 text-xs">Bounce:</p>
-            <h6 class="mb-0 text-sm">29.9%</h6>
-        </div>
-    </td>
-    </tr>
-    <tr>
-        <td class="w-30">
-            <div class="d-flex align-items-center px-2 py-1">
-                <div>
-                    <img alt="Country flag" src="{{ asset('assets/img/icons/flags/DE.png') }}">
-                </div>
-                <div class="ms-4">
-                    <p class="font-weight-bold mb-0 text-xs">Country:</p>
-                    <h6 class="mb-0 text-sm">Germany</h6>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="text-center">
-                <p class="font-weight-bold mb-0 text-xs">Sales:</p>
-                <h6 class="mb-0 text-sm">3.900</h6>
-            </div>
-        </td>
-        <td>
-            <div class="text-center">
-                <p class="font-weight-bold mb-0 text-xs">Value:</p>
-                <h6 class="mb-0 text-sm">$440,000</h6>
-            </div>
-        </td>
-        <td class="align-middle text-sm">
-            <div class="col text-center">
-                <p class="font-weight-bold mb-0 text-xs">Bounce:</p>
-                <h6 class="mb-0 text-sm">40.22%</h6>
-            </div>
-        </td>
-    </tr>
-    <tr>
-        <td class="w-30">
-            <div class="d-flex align-items-center px-2 py-1">
-                <div>
-                    <img alt="Country flag" src="{{ asset('assets/img/icons/flags/GB.png') }}">
-                </div>
-                <div class="ms-4">
-                    <p class="font-weight-bold mb-0 text-xs">Country:</p>
-                    <h6 class="mb-0 text-sm">Great Britain</h6>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="text-center">
-                <p class="font-weight-bold mb-0 text-xs">Sales:</p>
-                <h6 class="mb-0 text-sm">1.400</h6>
-            </div>
-        </td>
-        <td>
-            <div class="text-center">
-                <p class="font-weight-bold mb-0 text-xs">Value:</p>
-                <h6 class="mb-0 text-sm">$190,700</h6>
-            </div>
-        </td>
-        <td class="align-middle text-sm">
-            <div class="col text-center">
-                <p class="font-weight-bold mb-0 text-xs">Bounce:</p>
-                <h6 class="mb-0 text-sm">23.44%</h6>
-            </div>
-        </td>
-    </tr>
-    <tr>
-        <td class="w-30">
-            <div class="d-flex align-items-center px-2 py-1">
-                <div>
-                    <img alt="Country flag" src="{{ asset('assets/img/icons/flags/BR.png') }}">
-                </div>
-                <div class="ms-4">
-                    <p class="font-weight-bold mb-0 text-xs">Country:</p>
-                    <h6 class="mb-0 text-sm">Brasil</h6>
-                </div>
-            </div>
-        </td>
-        <td>
-            <div class="text-center">
-                <p class="font-weight-bold mb-0 text-xs">Sales:</p>
-                <h6 class="mb-0 text-sm">562</h6>
-            </div>
-        </td>
-        <td>
-            <div class="text-center">
-                <p class="font-weight-bold mb-0 text-xs">Value:</p>
-                <h6 class="mb-0 text-sm">$143,960</h6>
-            </div>
-        </td>
-        <td class="align-middle text-sm">
-            <div class="col text-center">
-                <p class="font-weight-bold mb-0 text-xs">Bounce:</p>
-                <h6 class="mb-0 text-sm">32.14%</h6>
-            </div>
-        </td>
-    </tr>
-    </tbody>
-    </table>
-    </div>
-    </div>
-    </div>
-    <div class="col-lg-5">
-        <div class="card">
-            <div class="card-header p-3 pb-0">
-                <h6 class="mb-0">Categories</h6>
-            </div>
-            <div class="card-body p-3">
-                <ul class="list-group">
-                    <li class="list-group-item d-flex justify-content-between ps-0 border-radius-lg mb-2 border-0">
-                        <div class="d-flex align-items-center">
-                            <div class="icon icon-shape icon-sm me-3 bg-gradient-dark text-center shadow">
-                                <i class="ni ni-mobile-button text-white opacity-10"></i>
-                            </div>
-                            <div class="d-flex flex-column">
-                                <h6 class="text-dark mb-1 text-sm">Devices</h6>
-                                <span class="text-xs">250 in stock, <span class="font-weight-bold">346+
-                                        sold</span></span>
-                            </div>
-                        </div>
-                        <div class="d-flex">
-                            <button
-                                class="btn btn-link btn-icon-only btn-rounded btn-sm text-dark icon-move-right my-auto"><i
-                                    aria-hidden="true" class="ni ni-bold-right"></i></button>
-                        </div>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between ps-0 border-radius-lg mb-2 border-0">
-                        <div class="d-flex align-items-center">
-                            <div class="icon icon-shape icon-sm me-3 bg-gradient-dark text-center shadow">
-                                <i class="ni ni-tag text-white opacity-10"></i>
-                            </div>
-                            <div class="d-flex flex-column">
-                                <h6 class="text-dark mb-1 text-sm">Tickets</h6>
-                                <span class="text-xs">123 closed, <span class="font-weight-bold">15
-                                        open</span></span>
-                            </div>
-                        </div>
-                        <div class="d-flex">
-                            <button
-                                class="btn btn-link btn-icon-only btn-rounded btn-sm text-dark icon-move-right my-auto"><i
-                                    aria-hidden="true" class="ni ni-bold-right"></i></button>
-                        </div>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between ps-0 border-radius-lg mb-2 border-0">
-                        <div class="d-flex align-items-center">
-                            <div class="icon icon-shape icon-sm me-3 bg-gradient-dark text-center shadow">
-                                <i class="ni ni-box-2 text-white opacity-10"></i>
-                            </div>
-                            <div class="d-flex flex-column">
-                                <h6 class="text-dark mb-1 text-sm">Error logs</h6>
-                                <span class="text-xs">1 is active, <span class="font-weight-bold">40
-                                        closed</span></span>
-                            </div>
-                        </div>
-                        <div class="d-flex">
-                            <button
-                                class="btn btn-link btn-icon-only btn-rounded btn-sm text-dark icon-move-right my-auto"><i
-                                    aria-hidden="true" class="ni ni-bold-right"></i></button>
-                        </div>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between ps-0 border-radius-lg border-0">
-                        <div class="d-flex align-items-center">
-                            <div class="icon icon-shape icon-sm me-3 bg-gradient-dark text-center shadow">
-                                <i class="ni ni-satisfied text-white opacity-10"></i>
-                            </div>
-                            <div class="d-flex flex-column">
-                                <h6 class="text-dark mb-1 text-sm">Happy users</h6>
-                                <span class="font-weight-bold text-xs">+ 430</span>
-                            </div>
-                        </div>
-                        <div class="d-flex">
-                            <button
-                                class="btn btn-link btn-icon-only btn-rounded btn-sm text-dark icon-move-right my-auto"><i
-                                    aria-hidden="true" class="ni ni-bold-right"></i></button>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    </div> --}}
-    @include('layouts.footer')
-    </div>
-</main>
-@include('layouts.config')
+						<div class="row mt-2">
+							<label class="form-label">Kota</label>
+							<div class="col-lg">
+								<div class="form-control-wrap">
+									<select class="form-control first-city-select city-select" data-search="on" required></select>
+								</div>
+							</div>
+							<div class="col-lg">
+								<div class="form-control-wrap">
+									<select class="form-control last-city-select city-select" data-search="on" required></select>
+								</div>
+							</div>
+						</div>
+						<div class="row mt-2">
+							<label class="form-label">Tanggal</label>
+							<div class="col-lg">
+								<div class="form-control-wrap">
+									<input class="form-control start-date-select" placeholder="Silahkan Pilih Tanggal Mulai" required type="text">
+								</div>
+							</div>
+							<div class="col-lg">
+								<div class="form-control-wrap">
+									<input class="form-control end-date-select" placeholder="Silahkan Pilih Tanggal Berakhir" required type="text">
+								</div>
+							</div>
+						</div>
+						<div class="row mt-2">
+							<label class="form-label">Keterangan</label>
+							<div class="col-lg">
+								<div class="form-control-wrap">
+									<textarea class="form-control information" required rows="5"></textarea>
+								</div>
+							</div>
+						</div>
+						<div class="row mt-2 text-center">
+							<div class="col-lg p-3 text-center">
+								<h5 class="font-weight-bold text-dark">Total Hari PerDin</h5>
+								<h3 class="text-info"><b class="service-long">0</b> <b>Hari</b></h3>
+							</div>
+							<div class="col-lg p-3 text-center">
+								<h5 class="font-weight-bold text-dark">Jarak PerDin</h5>
+								<h3 class="text-info"><b class="service-distance">0</b> <b>KM</b></h3>
+							</div>
+							<div class="col-lg p-3 text-center">
+								<h5 class="font-weight-bold text-dark">Uang Saku PerDin</h5>
+								<h3 class="text-info"><b>Rp.</b> <b class="service-money">0</b></h3>
+							</div>
+						</div>
+					</form>
+				</div>
+				<div class="modal-footer">
+					<button class="text-light btn bg-secondary" data-bs-dismiss="modal" type="button">Tutup</button>
+					<button class="text-light btn bg-danger delete-data-modal disabled" disabled type="button">Hapus Data</button>
+					<button class="text-light btn bg-primary save-data-modal" type="button">Simpan Data</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	@include('layouts.config')
+@endsection
+
+@section('script')
+	<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+	<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+	<script>
+        function resetForm() {
+            $(".staff-select").val(null).trigger("change");
+            $(".start-date-select").val(null);
+            $(".end-date-select").val(null);
+            $(".first-city-select").val(null).trigger("change");
+            $(".last-city-select").val(null).trigger("change");
+            $('.service-long').html(0);
+            $('.service-distance').html(0);
+            $('.service-money').html(0);
+        }
+
+		function deg2rad(deg) {
+			return deg * (Math.PI / 180);
+		}
+
+		function getDistanceFromLatLonInKm(lat1, lon1, lat2, lon2) {
+			const earthRadius = 6371;
+			const dLat = deg2rad(lat2 - lat1);
+			const dLon = deg2rad(lon2 - lon1);
+			const a =
+				Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+				Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) *
+				Math.sin(dLon / 2) * Math.sin(dLon / 2);
+			const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+			const distance = parseFloat(earthRadius * c) || 0;
+			return distance.toFixed(2);
+		}
+
+		function calcDiffDate(startDate, endDate) {
+			var startDateVal = new Date(startDate);
+			var endDateVal = new Date(endDate);
+			if (startDate == null) {
+				startDateVal = '{{ date('Y-m-d', strtotime(now())) }}'
+			}
+			if (endDate == null) {
+				endDateVal = '{{ date('Y-m-d', strtotime(now())) }}'
+			}
+			var timeDiff = endDateVal.getTime() - startDateVal.getTime();
+			var daysDiff = Math.round(timeDiff / (1000 * 60 * 60 * 24));
+			return daysDiff;
+		}
+
+		function calcMoneyFromDiffandDistance(distance, daysDiff) {
+			var moneySaved = 100000;
+			if (distance <= 60) {
+				return 0;
+			} else {
+				return daysDiff * moneySaved;
+			}
+		}
+
+		function reloadTable() {
+			$.ajaxSetup({
+				headers: {
+					'csrftoken': '{{ csrf_token() }}'
+				}
+			});
+			var token = '{{ Session::token() }}';
+			$.ajax({
+				url: '{{ route('all-perdinasan') }}',
+				method: 'GET',
+				_token: token,
+				async: true,
+				dataType: 'json',
+				beforeSend: function() {
+					var table = $('.table').DataTable();
+					table.destroy();
+					// $('#loading-overlay').addClass("show");
+					// $("#loader").show().fadeIn('fast');
+					$('.spinner').addClass('show').removeClass('hide');
+				},
+				success: function(data) {
+					// $('#loading-overlay').removeClass("show");
+					// $("#loader").hide().fadeOut('slow');
+					$('.spinner').removeClass('show').addClass('hide');
+					table = $('.table').DataTable({
+						data: data,
+						iDisplayLength: 100,
+						columns: [{
+								data: 'index',
+								name: 'index',
+								orderable: false,
+								searchable: false
+							}, {
+								data: 'kota',
+								name: 'kota',
+								orderable: true,
+								searchable: true
+							},
+							{
+								data: 'tanggal',
+								name: 'tanggal',
+								orderable: true,
+								searchable: true
+							},
+							{
+								data: 'keterangan',
+								name: 'keterangan',
+								orderable: true,
+								searchable: true
+							},
+							{
+								data: 'status',
+								name: 'status',
+								orderable: true,
+								searchable: true
+							},
+						]
+					});
+				},
+				error: function(data, xhr, status, error) {}
+			});
+		}
+
+		function formatUser(user) {
+			if (!user.id) {
+				return user.text;
+			}
+			var $user = $('<span></span>');
+			$user.text(user.text);
+			$user.append('<br><small>' + user.dataAttr.latitude + '</small>');
+			$user.append('<br><small>' + user.dataAttr.longitude + '</small>');
+			return $user;
+		}
+
+		function formatUserSelection(user) {
+			return user.text;
+		}
+
+		$(document).ready(function() {
+			$.ajaxSetup({
+				headers: {
+					'csrftoken': '{{ csrf_token() }}'
+				}
+			});
+			var token = '{{ Session::token() }}';
+			reloadTable();
+			$('.city-select').select2({
+				theme: 'bootstrap-5',
+				tags: true,
+				placeholder: 'Pilih Kota',
+				ajax: {
+					url: '{{ route('city-perdinasan') }}',
+					dataType: 'json',
+					processResults: function(data) {
+						var options = [];
+						$.each(data, function(index, item) {
+							options.push({
+								id: item.id + '/' + item.latitude + '/' + item.longitude,
+								text: item.text,
+								latitude: item.latitude,
+								longitude: item.longitude,
+								dataAttr: {
+									latitude: item.latitude,
+									longitude: item.longitude
+								}
+							});
+						});
+						return {
+							results: options
+						};
+					},
+					cache: true
+				},
+				templateResult: formatUser,
+				templateSelection: formatUserSelection
+			});
+			$('.staff-select').select2({
+				dropdownParent: $('.modal'),
+				placeholder: 'Pilih Pegawai',
+				theme: 'bootstrap-5',
+				tags: true,
+				ajax: {
+					url: '{{ route('staff-perdinasan') }}',
+					method: 'GET',
+					dataType: 'json',
+					data: function(params) {
+						return {
+							term: params.term
+						};
+					},
+					processResults: function(data) {
+						return {
+							results: $.map(data, function(item) {
+								return {
+									text: item.text,
+									id: item.id
+								};
+							})
+						};
+					},
+					cache: true
+				}
+			});
+			var dateStart = $(".start-date-select").flatpickr();
+			var dateEnd = $(".end-date-select").flatpickr();
+			$(".start-date-select").on('change', function() {
+				var dateStart = $(".start-date-select").val();
+				var dateEnd = $(".end-date-select").val();
+				var firstCity = $(".first-city-select").val();
+				var arrayFirstCity = firstCity.split('/');
+				var locationStartLatitude = arrayFirstCity[1];
+				var locationStartLongitude = arrayFirstCity[2];
+				var lastCity = $(".last-city-select").val();
+				var arraylastCity = lastCity.split('/');
+				var locationLastLatitude = arraylastCity[1];
+				var locationLastLongitude = arraylastCity[2];
+				var calcDiffDates = calcDiffDate(dateStart, dateEnd);
+				var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
+				$('.service-long').html(calcDiffDates);
+				$('.service-distance').html(getDistanceFromLatLonInKms);
+				$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
+			});
+			$(".end-date-select").on('change', function() {
+				var dateStart = $(".start-date-select").val();
+				var dateEnd = $(".end-date-select").val();
+				var firstCity = $(".first-city-select").val();
+				var arrayFirstCity = firstCity.split('/');
+				var locationStartLatitude = arrayFirstCity[1];
+				var locationStartLongitude = arrayFirstCity[2];
+				var lastCity = $(".last-city-select").val();
+				var arraylastCity = lastCity.split('/');
+				var locationLastLatitude = arraylastCity[1];
+				var locationLastLongitude = arraylastCity[2];
+				var calcDiffDates = calcDiffDate(dateStart, dateEnd);
+				var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
+				$('.service-long').html(calcDiffDates);
+				$('.service-distance').html(getDistanceFromLatLonInKms);
+				$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
+			});
+			$(".first-city-select").on('change', function() {
+				var dateStart = $(".start-date-select").val();
+				var dateEnd = $(".end-date-select").val();
+				var firstCity = $(".first-city-select").val();
+				var arrayFirstCity = firstCity.split('/');
+				var locationStartLatitude = arrayFirstCity[1];
+				var locationStartLongitude = arrayFirstCity[2];
+				var lastCity = $(".last-city-select").val();
+				var arraylastCity = lastCity.split('/');
+				var locationLastLatitude = arraylastCity[1];
+				var locationLastLongitude = arraylastCity[2];
+				var calcDiffDates = calcDiffDate(dateStart, dateEnd);
+				var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
+				$('.service-long').html(calcDiffDates);
+				$('.service-distance').html(getDistanceFromLatLonInKms);
+				$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
+			});
+			$(".last-city-select").on('change', function() {
+				var dateStart = $(".start-date-select").val();
+				var dateEnd = $(".end-date-select").val();
+				var firstCity = $(".first-city-select").val();
+				var arrayFirstCity = firstCity.split('/');
+				var locationStartLatitude = arrayFirstCity[1];
+				var locationStartLongitude = arrayFirstCity[2];
+				var lastCity = $(".last-city-select").val();
+				var arraylastCity = lastCity.split('/');
+				var locationLastLatitude = arraylastCity[1];
+				var locationLastLongitude = arraylastCity[2];
+				var calcDiffDates = calcDiffDate(dateStart, dateEnd);
+				var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
+				$('.service-long').html(calcDiffDates);
+				$('.service-distance').html(getDistanceFromLatLonInKms);
+				$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
+			});
+            $('.save-data-modal').on('click', function(e) {
+                e.preventDefault();
+                var userStaffId = $(".staff-select").val();
+                var dateStart = $(".start-date-select").val();
+                var dateEnd = $(".end-date-select").val();
+                var firstCity = $(".first-city-select").val();
+                var arrayFirstCity = firstCity.split('/');
+                var locationStartLatitudeId = arrayFirstCity[0];
+                var lastCity = $(".last-city-select").val();
+                var arraylastCity = lastCity.split('/');
+                var locationLastLatitudeId = arraylastCity[0];
+                var serviceLong = $('.service-long').html();
+                var serviceDistance = $('.service-distance').html();
+                var serviceMoney = $('.service-money').html();
+                $.ajax({
+                    url: '{{ route('add-perdinasan') }}',
+                    method: 'POST',
+                    _token: token,
+                    async: true,
+                    dataType: 'json',
+                    data: {
+                        user_id: userStaffId,
+                        date_start: dateStart,
+                        date_end: dateEnd,
+                        first_city_id: arrayFirstCity,
+                        last_city_id: arrayLastCity,
+                        service_long: serviceLong,
+                        service_distance: serviceDistance,
+                        service_money: serviceMoney,
+                    },
+                    beforeSend: function() {
+                        $('.spinner').addClass('show').removeClass('hide');
+                    },
+                    success: function(data) {
+                        $('.spinner').removeClass('show').addClass('hide');
+                        $('.button-close-modal').trigger('click');
+                        reloadTable();
+                        resetForm();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'success',
+                            title: 'Tambah Data Berhasil',
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    },
+                    error: function(data, xhr, status, error) {}
+                });
+            });
+		});
+	</script>
 @endsection

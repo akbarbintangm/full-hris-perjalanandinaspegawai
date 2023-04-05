@@ -43,19 +43,19 @@ Route::controller(LoginController::class)->group(function () {
         ->middleware('guest');
     Route::post('/auth-login', 'login')->name('auth-login');
     Route::get('/auth-logout', 'logout')->name('auth-logout');
-    Route::get('/reset-auth-logout', 'password_reset_logout')->name('reset-auth-logout');
+    // Route::get('/reset-auth-logout', 'password_reset_logout')->name('reset-auth-logout');
 });
 /* Register */
 /* Route::controller(RegisterController::class)->group(function () {
     Route::get('/auth-register', 'index')
         ->name('auth-register')
         ->middleware('guest');
-    Route::post('/auth-register', 'register')->name('register');
+    Route::post('/auth-register', 'register')->name('auth-register');
 }); */
-Route::middleware(['auth'])->group(function () {
+// Route::middleware(['auth'])->group(function () {
     /* Home */
     Route::controller(HomeController::class)->group(function () {
-        // Route::get('/', 'index')->name('home');
+        Route::get('/', 'index')->name('home');
         Route::get('/dashboard', 'index')->name('dashboard');
     });
     /* Log Activity */
@@ -94,6 +94,8 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(ServicesController::class)->group(function () {
         Route::get('/perdinasan', 'index')->name('perdinasan');
         Route::get('/perdinasan/all', 'all_perdinasan')->name('all-perdinasan');
+        Route::get('/perdinasan/city', 'city_perdinasan')->name('city-perdinasan');
+        Route::get('/perdinasan/staff', 'staff_perdinasan')->name('staff-perdinasan');
         Route::get('/perdinasan/add', 'add_perdinasan')->name('add-perdinasan');
         Route::get('/perdinasan/fetch/{id}', 'fetch_perdinasan')->name('fetch-perdinasan');
         Route::get('/perdinasan/update/{id}', 'update_perdinasan')->name('update-perdinasan');
@@ -107,4 +109,4 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/perdinasan/approval/fetch/{id}', 'fetch_approval_perdinasan')->name('fetch-approval-perdinasan');
         Route::get('/perdinasan/approval/action/{id}', 'action_approval_perdinasan')->name('action-approval-perdinasan');
     });
-});
+// });
