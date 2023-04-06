@@ -110,11 +110,6 @@ class ServicesController extends Controller
         return response()->json($formatted_tags);
     }
 
-    public function create()
-    {
-        //
-    }
-
     public function add_perdinasan(Request $request)
     {
         if ($request['user_id'] != null && $request['date_start'] != null && $request['date_end'] != null && $request['first_city_id'] != null && $request['last_city_id'] != null && $request['service_long'] != null && $request['service_distance'] != null && $request['service_money'] != null && $request['information'] != null) {
@@ -145,22 +140,32 @@ class ServicesController extends Controller
         }
     }
 
-    public function show(Services $services)
+    public function fetch_perdinasan(Request $request, $id)
+    {
+        $response = Http::get($this->servicesFormEndPoint.'/'.$id);
+        $data = json_decode($response->getBody(), true);
+        $arrayStaffById = [
+            'code' => 1,
+            'id' => $data['id'],
+            'staff' => $data['nama_pegawai'],
+            'start_date' => $data['tanggal_berangkat'],
+            'end_date' => $data['tanggal_pulang'],
+            'first_city' => $data['lokasi_asal'],
+            'last_city' => $data['lokasi_tujuan'],
+            'service_long' => $data['lama_hari'],
+            'service_distance' => $data['jarak'],
+            'service_money' => $data['uang_saku'],
+            'information' => $data['maksud'],
+        ];
+        return json_encode($arrayStaffById);
+    }
+
+    public function update(Request $request, $id)
     {
         //
     }
 
-    public function edit(Services $services)
-    {
-        //
-    }
-
-    public function update(Request $request, Services $services)
-    {
-        //
-    }
-
-    public function destroy(Services $services)
+    public function destroy(Request $request, $id)
     {
         //
     }

@@ -96,6 +96,16 @@
 	<script async defer src="https://buttons.github.io/buttons.js"></script>
 	<script src="{{ asset('assets/js/argon-dashboard.min.js?v=2.0.4') }}"></script>
 	<script>
+        function errorMessageToast() {
+            Swal.fire({
+                position: 'top-end',
+                icon: 'error',
+                title: 'Error permintaan ke Server, mohon ulangi sekali lagi.',
+                showConfirmButton: false,
+                timer: 5000,
+                toast: true
+            });
+        }
 		$(document).ready(function() {
 			$.ajaxSetup({
 				headers: {

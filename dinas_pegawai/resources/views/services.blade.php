@@ -241,15 +241,15 @@
 			$('.service-distance').html(0);
 			$('.service-money').html(0);
 			$('.information').val(null);
-            $(".old-staff-select").val(null);
-            $(".old-start-date-select").val(null);
-            $(".old-end-date-select").val(null);
-            $(".old-first-city-select").val(null);
-            $(".old-last-city-select").val(null);
-            $('.old-service-long').html(0);
-            $('.old-service-distance').html(0);
-            $('.old-service-money').html(0);
-            $('.old-information').val(null);
+			$(".old-staff-select").val(null);
+			$(".old-start-date-select").val(null);
+			$(".old-end-date-select").val(null);
+			$(".old-first-city-select").val(null);
+			$(".old-last-city-select").val(null);
+			$('.old-service-long').html(0);
+			$('.old-service-distance').html(0);
+			$('.old-service-money').html(0);
+			$('.old-information').val(null);
 		}
 
 		function deg2rad(deg) {
@@ -315,7 +315,46 @@
 						$('.count-total-dinas').html(0);
 					}
 				},
-				error: function(data, xhr, status, error) {}
+				error: function(data, xhr, status, error) {
+					errorMessageToast();
+					$('.spinner').removeClass('show').addClass('hide');
+				}
+			});
+		}
+
+		function reloadEditView(ids) {
+			$.ajaxSetup({
+				headers: {
+					'csrftoken': '{{ csrf_token() }}'
+				}
+			});
+			var token = '{{ Session::token() }}';
+            var urlGet = '{{ route('fetch-perdinasan', ['id' => ':id']) }}';
+            urlGet = urlGet.replace(':id', ids);
+			$.ajax({
+				url: urlGet,
+				method: 'GET',
+				_token: token,
+				async: true,
+				dataType: 'json',
+				beforeSend: function() {},
+				success: function(data) {
+					if (data.code == 1) {
+						$(".old-staff-select").val(data.staff);
+						$(".old-start-date-select").val(data.start_date);
+						$(".old-end-date-select").val(data.end_date);
+						$(".old-first-city-select").val(data.first_city);
+						$(".old-last-city-select").val(data.last_city);
+						$('.old-service-long').html(data.service_long);
+						$('.old-service-distance').html(data.service_distance);
+						$('.old-service-money').html(data.service_money);
+						$('.old-information').val(data.information);
+					} else {}
+				},
+				error: function(data, xhr, status, error) {
+					errorMessageToast();
+					$('.spinner').removeClass('show').addClass('hide');
+				}
 			});
 		}
 
@@ -390,7 +429,10 @@
 						]
 					});
 				},
-				error: function(data, xhr, status, error) {}
+				error: function(data, xhr, status, error) {
+					errorMessageToast();
+					$('.spinner').removeClass('show').addClass('hide');
+				}
 			});
 		}
 
@@ -424,19 +466,19 @@
 				var locationLastLatitude = arrayLastCity[1];
 				var locationLastLongitude = arrayLastCity[2];
 			}
-            var calcDiffDates = calcDiffDate(dateStart, dateEnd);
+			var calcDiffDates = calcDiffDate(dateStart, dateEnd);
 			var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
-            if (dateEnd <= dateStart) {
-                $('.service-long').html(0).addClass('text-danger').removeClass('text-info');
-                $('.start-date-select').addClass('is-invalid');
-                $('.end-date-select').addClass('is-invalid');
-                $('.save-data-modal').attr('disabled', 'disabled');
-            } else {
-                $('.service-long').html(calcDiffDates).addClass('text-info').removeClass('text-danger');
-                $('.start-date-select').removeClass('is-invalid');
-                $('.end-date-select').removeClass('is-invalid');
-                $('.save-data-modal').removeAttr('disabled', 'disabled');
-            }
+			if (dateEnd <= dateStart) {
+				$('.service-long').html(0).addClass('text-danger').removeClass('text-info');
+				$('.start-date-select').addClass('is-invalid');
+				$('.end-date-select').addClass('is-invalid');
+				$('.save-data-modal').attr('disabled', 'disabled');
+			} else {
+				$('.service-long').html(calcDiffDates).addClass('text-info').removeClass('text-danger');
+				$('.start-date-select').removeClass('is-invalid');
+				$('.end-date-select').removeClass('is-invalid');
+				$('.save-data-modal').removeAttr('disabled', 'disabled');
+			}
 			$('.service-distance').html(getDistanceFromLatLonInKms);
 			$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
 		}
@@ -532,93 +574,132 @@
 			});
 			$(document).on('click', '.edit-data', function(e) {
 				e.preventDefault();
-                var id = $(this).data('id');
-                $('.delete-data-modal').attr('data-id', id);
-                $('.delete-data-modal').show();
+				var id = $(this).data('id');
+				$('.delete-data-modal').attr('data-id', id);
+				$('.delete-data-modal').show();
 				$('.old-data').show();
-                $('.old-data').attr('data-id', id);
+				$('.old-data').attr('data-id', id);
 				$('.modal-dialog').addClass('modal-xl').removeClass('modal-lg');
+				$('.save-data-modal').removeAttr('data-type').attr('data-type', 'edit');
+				resetForm();
+                reloadEditView(id);
 			});
 			$(document).on('click', '.add-data', function(e) {
 				e.preventDefault();
 				$('.old-data').hide().removeAttr('data-id');
-                $('.delete-data-modal').hide().removeAttr('data-id');
+				$('.delete-data-modal').hide().removeAttr('data-id');
 				$('.modal-dialog').removeClass('modal-xl').addClass('modal-lg');
+				$('.save-data-modal').removeAttr('data-type').attr('data-type', 'add');
+				resetForm();
 			});
 			$(document).on('click', '.save-data-modal', function(e) {
 				e.preventDefault();
+				var dataTypeForm = $(this).data('type');
+				var fetchFormId = $(this).closest('.modal-lg').find('.old-data').data('id') || 0;
 				var userStaffId = $(".staff-select").val();
 				var dateStart = $(".start-date-select").val();
 				var dateEnd = $(".end-date-select").val();
 				var firstCity = $(".first-city-select").val();
-				var arrayFirstCity = firstCity.split('/');
-				var locationStartId = arrayFirstCity[0];
+				if (firstCity != null) {
+					var arrayFirstCity = firstCity.split('/');
+					var locationStartId = arrayFirstCity[0];
+				} else {
+					var locationStartId = null;
+				}
 				var lastCity = $(".last-city-select").val();
-				var arrayLastCity = lastCity.split('/');
-				var locationLastId = arrayLastCity[0];
+				if (lastCity != null) {
+					var arrayLastCity = lastCity.split('/');
+					var locationLastId = arrayLastCity[0];
+				} else {
+					var locationLastId = null;
+				}
 				var serviceLong = $('.service-long').html();
 				var serviceDistance = $('.service-distance').html();
 				var serviceMoney = $('.service-money').html();
-				var information = $('.information').val();
-				$.ajax({
-					url: '{{ route('add-perdinasan') }}',
-					method: 'GET',
-					_token: token,
-					async: true,
-					dataType: 'json',
-					data: {
-						user_id: userStaffId,
-						date_start: dateStart,
-						date_end: dateEnd,
-						first_city_id: locationStartId,
-						last_city_id: locationLastId,
-						service_long: serviceLong,
-						service_distance: serviceDistance,
-						service_money: serviceMoney,
-						information: information,
-					},
-					beforeSend: function() {
-						if (userStaffId != null && dateStart != null && dateEnd != null && arrayFirstCity != null && arrayLastCity != null && serviceLong != null && serviceDistance != null && serviceMoney != null && information != null) {} else {
+				var informations = $('.information').val();
+				if (dataTypeForm == 'add') {
+					var urlForm = '{{ route('add-perdinasan') }}';
+				} else if (dataTypeForm == 'edit') {
+					var urlForm = '{{ route('update-perdinasan', ['id' => ':id']) }}';
+					urlForm = urlForm.replace(':id', fetchFormId);
+				} else {
+					var urlForm = null;
+				}
+				if (dataTypeForm != null && urlForm != null && userStaffId != null && dateStart != null && dateEnd != null && arrayFirstCity != null && arrayLastCity != null && serviceLong != null && serviceDistance != null && serviceMoney != null && informations != null) {
+					$.ajax({
+						url: urlForm,
+						method: 'GET',
+						_token: token,
+						async: true,
+						dataType: 'json',
+						data: {
+							user_id: userStaffId,
+							date_start: dateStart,
+							date_end: dateEnd,
+							first_city_id: locationStartId,
+							last_city_id: locationLastId,
+							service_long: serviceLong,
+							service_distance: serviceDistance,
+							service_money: serviceMoney,
+							information: informations,
+						},
+						beforeSend: function() {
 							$('.spinner').addClass('show').removeClass('hide');
-						}
-					},
-					success: function(data) {
-						if (data.code == 1) {
+						},
+						success: function(data) {
+							if (data.code == 1) {
+								$('.spinner').removeClass('show').addClass('hide');
+								$('.button-close-modal').trigger('click');
+								reloadTable();
+								reloadCount();
+								resetForm();
+								Swal.fire({
+									position: 'top-end',
+									icon: 'success',
+									title: data.message,
+									showConfirmButton: false,
+									timer: 3000,
+									toast: true
+								});
+							} else if (data.code == 0) {
+								$('.spinner').removeClass('show').addClass('hide');
+								Swal.fire({
+									position: 'top-end',
+									icon: 'danger',
+									title: data.message,
+									showConfirmButton: false,
+									timer: 3000,
+									toast: true
+								});
+							} else if (data.code == 2) {
+								$('.spinner').removeClass('show').addClass('hide');
+								Swal.fire({
+									position: 'top-end',
+									icon: 'warning',
+									title: data.message,
+									showConfirmButton: false,
+									timer: 3000,
+									toast: true
+								});
+							}
+						},
+						error: function(data, xhr, status, error) {
+							errorMessageToast();
 							$('.spinner').removeClass('show').addClass('hide');
-							$('.button-close-modal').trigger('click');
-							reloadTable();
-							reloadCount();
-							resetForm();
-							Swal.fire({
-								position: 'top-end',
-								icon: 'success',
-								title: data.message,
-								showConfirmButton: false,
-								timer: 3000,
-								toast: true
-							});
-						} else if (data.code == 0) {
-							Swal.fire({
-								position: 'top-end',
-								icon: 'danger',
-								title: data.message,
-								showConfirmButton: false,
-								timer: 3000,
-								toast: true
-							});
-						} else if (data.code == 2) {
-							Swal.fire({
-								position: 'top-end',
-								icon: 'warning',
-								title: data.message,
-								showConfirmButton: false,
-								timer: 3000,
-								toast: true
-							});
 						}
-					},
-					error: function(data, xhr, status, error) {}
-				});
+					});
+				} else {
+					$('.spinner').removeClass('show').addClass('hide');
+					Swal.fire({
+						position: 'top-end',
+						icon: 'warning',
+						title: 'Input tidak boleh kosong semua!',
+						showConfirmButton: false,
+						timer: 3000,
+						toast: true
+					});
+				}
+
 			});
 		});
 	</script>
