@@ -17,6 +17,7 @@
         "laravel/sanctum": "^2.15",
         "laravel/tinker": "^2.0",
         "laravel/ui": "^3.4",
+        "symfony/psr-http-message-bridge": "^2.1",
         "yajra/laravel-datatables-oracle": "^9.21"
     },
     "require-dev": {

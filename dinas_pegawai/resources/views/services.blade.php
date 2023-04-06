@@ -65,69 +65,67 @@
 							<span class="visually-hidden">Loading...</span>
 						</div> --}}
 					</h5>
-					<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button">
+					<button aria-label="Close" class="btn-close button-close-modal" data-bs-dismiss="modal" type="button">
 						<span aria-hidden="true">&times;</span>
 					</button>
 				</div>
 				<div class="modal-body">
-					<form action="" enctype="multipart/form-data" method="POST">
-						<div class="row">
-							<label class="form-label">Nama Pegawai</label>
-							<div class="col-lg">
-								<div class="form-control-wrap">
-									<select class="form-control staff-select" data-search="on" required></select>
-								</div>
+					<div class="row">
+						<label class="form-label">Nama Pegawai</label>
+						<div class="col-lg">
+							<div class="form-control-wrap">
+								<select class="form-control staff-select" data-search="on" required></select>
 							</div>
 						</div>
-						<div class="row mt-2">
-							<label class="form-label">Kota</label>
-							<div class="col-lg">
-								<div class="form-control-wrap">
-									<select class="form-control first-city-select city-select" data-search="on" required></select>
-								</div>
-							</div>
-							<div class="col-lg">
-								<div class="form-control-wrap">
-									<select class="form-control last-city-select city-select" data-search="on" required></select>
-								</div>
+					</div>
+					<div class="row mt-2">
+						<label class="form-label">Kota</label>
+						<div class="col-lg">
+							<div class="form-control-wrap">
+								<select class="form-control first-city-select city-select" data-search="on" required></select>
 							</div>
 						</div>
-						<div class="row mt-2">
-							<label class="form-label">Tanggal</label>
-							<div class="col-lg">
-								<div class="form-control-wrap">
-									<input class="form-control start-date-select" placeholder="Silahkan Pilih Tanggal Mulai" required type="text">
-								</div>
-							</div>
-							<div class="col-lg">
-								<div class="form-control-wrap">
-									<input class="form-control end-date-select" placeholder="Silahkan Pilih Tanggal Berakhir" required type="text">
-								</div>
+						<div class="col-lg">
+							<div class="form-control-wrap">
+								<select class="form-control last-city-select city-select" data-search="on" required></select>
 							</div>
 						</div>
-						<div class="row mt-2">
-							<label class="form-label">Keterangan</label>
-							<div class="col-lg">
-								<div class="form-control-wrap">
-									<textarea class="form-control information" required rows="5"></textarea>
-								</div>
+					</div>
+					<div class="row mt-2">
+						<label class="form-label">Tanggal</label>
+						<div class="col-lg">
+							<div class="form-control-wrap">
+								<input class="form-control start-date-select" placeholder="Silahkan Pilih Tanggal Mulai" required type="text">
 							</div>
 						</div>
-						<div class="row mt-2 text-center">
-							<div class="col-lg p-3 text-center">
-								<h5 class="font-weight-bold text-dark">Total Hari PerDin</h5>
-								<h3 class="text-info"><b class="service-long">0</b> <b>Hari</b></h3>
-							</div>
-							<div class="col-lg p-3 text-center">
-								<h5 class="font-weight-bold text-dark">Jarak PerDin</h5>
-								<h3 class="text-info"><b class="service-distance">0</b> <b>KM</b></h3>
-							</div>
-							<div class="col-lg p-3 text-center">
-								<h5 class="font-weight-bold text-dark">Uang Saku PerDin</h5>
-								<h3 class="text-info"><b>Rp.</b> <b class="service-money">0</b></h3>
+						<div class="col-lg">
+							<div class="form-control-wrap">
+								<input class="form-control end-date-select" placeholder="Silahkan Pilih Tanggal Berakhir" required type="text">
 							</div>
 						</div>
-					</form>
+					</div>
+					<div class="row mt-2">
+						<label class="form-label">Keterangan</label>
+						<div class="col-lg">
+							<div class="form-control-wrap">
+								<textarea class="form-control information" required rows="5"></textarea>
+							</div>
+						</div>
+					</div>
+					<div class="row mt-2 text-center">
+						<div class="col-lg p-3 text-center">
+							<h5 class="font-weight-bold text-dark">Total Hari PerDin</h5>
+							<h3 class="text-info"><b class="service-long">0</b> <b>Hari</b></h3>
+						</div>
+						<div class="col-lg p-3 text-center">
+							<h5 class="font-weight-bold text-dark">Jarak PerDin</h5>
+							<h3 class="text-info"><b class="service-distance">0</b> <b>KM</b></h3>
+						</div>
+						<div class="col-lg p-3 text-center">
+							<h5 class="font-weight-bold text-dark">Uang Saku PerDin</h5>
+							<h3 class="text-info"><b>Rp.</b> <b class="service-money">0</b></h3>
+						</div>
+					</div>
 				</div>
 				<div class="modal-footer">
 					<button class="text-light btn bg-secondary" data-bs-dismiss="modal" type="button">Tutup</button>
@@ -146,16 +144,17 @@
 	<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 	<script>
-        function resetForm() {
-            $(".staff-select").val(null).trigger("change");
-            $(".start-date-select").val(null);
-            $(".end-date-select").val(null);
-            $(".first-city-select").val(null).trigger("change");
-            $(".last-city-select").val(null).trigger("change");
-            $('.service-long').html(0);
-            $('.service-distance').html(0);
-            $('.service-money').html(0);
-        }
+		function resetForm() {
+			$(".staff-select").val(null).trigger("change");
+			$(".start-date-select").val(null);
+			$(".end-date-select").val(null);
+			$(".first-city-select").val(null).trigger("change");
+			$(".last-city-select").val(null).trigger("change");
+			$('.service-long').html(0);
+			$('.service-distance').html(0);
+			$('.service-money').html(0);
+			$('.information').val(null);
+		}
 
 		function deg2rad(deg) {
 			return deg * (Math.PI / 180);
@@ -275,6 +274,29 @@
 			return user.text;
 		}
 
+		function actionInput() {
+			var dateStart = $(".start-date-select").val();
+			var dateEnd = $(".end-date-select").val();
+			var firstCity = $(".first-city-select").val();
+			if (firstCity != null) {
+				var arrayFirstCity = firstCity.split('/');
+				var locationStartLatitude = arrayFirstCity[1];
+				var locationStartLongitude = arrayFirstCity[2];
+			}
+			var lastCity = $(".last-city-select").val();
+			if (lastCity != null) {
+				var arrayLastCity = lastCity.split('/');
+				var locationLastLatitude = arrayLastCity[1];
+				var locationLastLongitude = arrayLastCity[2];
+			}
+			var calcDiffDates = calcDiffDate(dateStart, dateEnd);
+			var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude,
+				locationLastLatitude, locationLastLongitude);
+			$('.service-long').html(calcDiffDates);
+			$('.service-distance').html(getDistanceFromLatLonInKms);
+			$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
+		}
+
 		$(document).ready(function() {
 			$.ajaxSetup({
 				headers: {
@@ -343,123 +365,92 @@
 			var dateStart = $(".start-date-select").flatpickr();
 			var dateEnd = $(".end-date-select").flatpickr();
 			$(".start-date-select").on('change', function() {
-				var dateStart = $(".start-date-select").val();
-				var dateEnd = $(".end-date-select").val();
-				var firstCity = $(".first-city-select").val();
-				var arrayFirstCity = firstCity.split('/');
-				var locationStartLatitude = arrayFirstCity[1];
-				var locationStartLongitude = arrayFirstCity[2];
-				var lastCity = $(".last-city-select").val();
-				var arraylastCity = lastCity.split('/');
-				var locationLastLatitude = arraylastCity[1];
-				var locationLastLongitude = arraylastCity[2];
-				var calcDiffDates = calcDiffDate(dateStart, dateEnd);
-				var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
-				$('.service-long').html(calcDiffDates);
-				$('.service-distance').html(getDistanceFromLatLonInKms);
-				$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
+				actionInput();
 			});
 			$(".end-date-select").on('change', function() {
-				var dateStart = $(".start-date-select").val();
-				var dateEnd = $(".end-date-select").val();
-				var firstCity = $(".first-city-select").val();
-				var arrayFirstCity = firstCity.split('/');
-				var locationStartLatitude = arrayFirstCity[1];
-				var locationStartLongitude = arrayFirstCity[2];
-				var lastCity = $(".last-city-select").val();
-				var arraylastCity = lastCity.split('/');
-				var locationLastLatitude = arraylastCity[1];
-				var locationLastLongitude = arraylastCity[2];
-				var calcDiffDates = calcDiffDate(dateStart, dateEnd);
-				var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
-				$('.service-long').html(calcDiffDates);
-				$('.service-distance').html(getDistanceFromLatLonInKms);
-				$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
+				actionInput();
 			});
 			$(".first-city-select").on('change', function() {
-				var dateStart = $(".start-date-select").val();
-				var dateEnd = $(".end-date-select").val();
-				var firstCity = $(".first-city-select").val();
-				var arrayFirstCity = firstCity.split('/');
-				var locationStartLatitude = arrayFirstCity[1];
-				var locationStartLongitude = arrayFirstCity[2];
-				var lastCity = $(".last-city-select").val();
-				var arraylastCity = lastCity.split('/');
-				var locationLastLatitude = arraylastCity[1];
-				var locationLastLongitude = arraylastCity[2];
-				var calcDiffDates = calcDiffDate(dateStart, dateEnd);
-				var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
-				$('.service-long').html(calcDiffDates);
-				$('.service-distance').html(getDistanceFromLatLonInKms);
-				$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
+				actionInput();
 			});
 			$(".last-city-select").on('change', function() {
+				actionInput();
+			});
+			$(document).on('click', '.save-data-modal', function(e) {
+				e.preventDefault();
+				var userStaffId = $(".staff-select").val();
 				var dateStart = $(".start-date-select").val();
 				var dateEnd = $(".end-date-select").val();
 				var firstCity = $(".first-city-select").val();
 				var arrayFirstCity = firstCity.split('/');
-				var locationStartLatitude = arrayFirstCity[1];
-				var locationStartLongitude = arrayFirstCity[2];
+				var locationStartId = arrayFirstCity[0];
 				var lastCity = $(".last-city-select").val();
-				var arraylastCity = lastCity.split('/');
-				var locationLastLatitude = arraylastCity[1];
-				var locationLastLongitude = arraylastCity[2];
-				var calcDiffDates = calcDiffDate(dateStart, dateEnd);
-				var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
-				$('.service-long').html(calcDiffDates);
-				$('.service-distance').html(getDistanceFromLatLonInKms);
-				$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
+				var arrayLastCity = lastCity.split('/');
+				var locationLastId = arrayLastCity[0];
+				var serviceLong = $('.service-long').html();
+				var serviceDistance = $('.service-distance').html();
+				var serviceMoney = $('.service-money').html();
+				var information = $('.information').val();
+				$.ajax({
+					url: '{{ route('add-perdinasan') }}',
+					method: 'GET',
+					_token: token,
+					async: true,
+					dataType: 'json',
+					data: {
+						user_id: userStaffId,
+						date_start: dateStart,
+						date_end: dateEnd,
+						first_city_id: locationStartId,
+						last_city_id: locationLastId,
+						service_long: serviceLong,
+						service_distance: serviceDistance,
+						service_money: serviceMoney,
+						information: information,
+					},
+					beforeSend: function() {
+                        if(userStaffId != null &&dateStart != null &&dateEnd != null &&arrayFirstCity != null &&arrayLastCity != null &&serviceLong != null &&serviceDistance != null &&serviceMoney != null &&information != null) {
+                        } else {
+                            $('.spinner').addClass('show').removeClass('hide');
+                        }
+					},
+					success: function(data) {
+						if (data.code == 1) {
+							$('.spinner').removeClass('show').addClass('hide');
+							$('.button-close-modal').trigger('click');
+							reloadTable();
+							resetForm();
+							Swal.fire({
+								position: 'top-end',
+								icon: 'success',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+						} else if (data.code == 0) {
+							Swal.fire({
+								position: 'top-end',
+								icon: 'danger',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+						} else if (data.code == 2) {
+							Swal.fire({
+								position: 'top-end',
+								icon: 'warning',
+								title: data.message,
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+						}
+					},
+					error: function(data, xhr, status, error) {}
+				});
 			});
-            $('.save-data-modal').on('click', function(e) {
-                e.preventDefault();
-                var userStaffId = $(".staff-select").val();
-                var dateStart = $(".start-date-select").val();
-                var dateEnd = $(".end-date-select").val();
-                var firstCity = $(".first-city-select").val();
-                var arrayFirstCity = firstCity.split('/');
-                var locationStartLatitudeId = arrayFirstCity[0];
-                var lastCity = $(".last-city-select").val();
-                var arraylastCity = lastCity.split('/');
-                var locationLastLatitudeId = arraylastCity[0];
-                var serviceLong = $('.service-long').html();
-                var serviceDistance = $('.service-distance').html();
-                var serviceMoney = $('.service-money').html();
-                $.ajax({
-                    url: '{{ route('add-perdinasan') }}',
-                    method: 'POST',
-                    _token: token,
-                    async: true,
-                    dataType: 'json',
-                    data: {
-                        user_id: userStaffId,
-                        date_start: dateStart,
-                        date_end: dateEnd,
-                        first_city_id: arrayFirstCity,
-                        last_city_id: arrayLastCity,
-                        service_long: serviceLong,
-                        service_distance: serviceDistance,
-                        service_money: serviceMoney,
-                    },
-                    beforeSend: function() {
-                        $('.spinner').addClass('show').removeClass('hide');
-                    },
-                    success: function(data) {
-                        $('.spinner').removeClass('show').addClass('hide');
-                        $('.button-close-modal').trigger('click');
-                        reloadTable();
-                        resetForm();
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'success',
-                            title: 'Tambah Data Berhasil',
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
-                    },
-                    error: function(data, xhr, status, error) {}
-                });
-            });
 		});
 	</script>
 @endsection
