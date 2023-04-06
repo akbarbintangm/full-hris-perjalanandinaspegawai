@@ -67,42 +67,7 @@
 									<h4 class="font-weight-bolder">Sign In</h4>
 									<p class="mb-0">Masukkan Username dan Password Anda untuk masuk ke Aplikasi Perdin.</p>
 									<br>
-									@error('email')
-										<div class="text-light alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
-											<strong>Error!</strong> {{ $message }}
-											<button class="close" data-dismiss="alert" type="button"></button>
-										</div>
-									@enderror
-									@error('password')
-										<div class="text-light alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
-											<strong>Error!</strong> {{ $message }}
-											<button class="close" data-dismiss="alert" type="button"></button>
-										</div>
-									@enderror
-									@if ($message = Session::get('success'))
-										<div class="text-light alert alert-dismissible fade show alert-success alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
-											<strong>Berhasil!</strong> {{ $message }}
-											<button class="close" data-dismiss="alert" type="button"></button>
-										</div>
-									@endif
-									@if ($message = Session::get('warning'))
-										<div class="text-light alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
-											<strong>Perhatian!</strong> {{ $message }}
-											<button class="close" data-dismiss="alert" type="button"></button>
-										</div>
-									@endif
-									@if ($message = Session::get('info'))
-										<div class="text-light alert alert-dismissible fade show alert-info alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
-											<strong>Info!</strong> {{ $message }}
-											<button class="close" data-dismiss="alert" type="button"></button>
-										</div>
-									@endif
-									@if ($message = Session::get('danger'))
-										<div class="text-light alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
-											<strong>Gagal!</strong> {{ $message }}
-											<button class="close" data-dismiss="alert" type="button"></button>
-										</div>
-									@endif
+									@include('layouts.alert')
 								</div>
 								<div class="card-body">
 									<form action="{{ route('auth-login') }}" method="POST" role="form">

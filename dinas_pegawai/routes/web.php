@@ -94,6 +94,7 @@ Route::controller(LoginController::class)->group(function () {
     Route::controller(ServicesController::class)->group(function () {
         Route::get('/perdinasan', 'index')->name('perdinasan');
         Route::get('/perdinasan/all', 'all_perdinasan')->name('all-perdinasan');
+        Route::get('/perdinasan/count', 'count_perdinasan')->name('count-perdinasan');
         Route::get('/perdinasan/city', 'city_perdinasan')->name('city-perdinasan');
         Route::get('/perdinasan/staff', 'staff_perdinasan')->name('staff-perdinasan');
         Route::get('/perdinasan/add', 'add_perdinasan')->name('add-perdinasan');

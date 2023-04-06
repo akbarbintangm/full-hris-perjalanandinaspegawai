@@ -1,4 +1,4 @@
-<aside class="sidenav navbar navbar-vertical navbar-expand-xs border-radius-xl fixed-start ms-4 my-3 border-0 bg-white" id="sidenav-main">
+<aside class="sidenav navbar navbar-vertical navbar-expand-xs border-radius-xl fixed-start ms-4 my-3 border-0 bg-white" id="sidenav-main" style="z-index: auto !important;">
 	<div class="sidenav-header">
 		<i aria-hidden="true" class="fas fa-times text-secondary position-absolute end-0 d-none d-xl-none top-0 cursor-pointer p-3 opacity-5" id="iconSidenav"></i>
 		<a class="navbar-brand m-0" href=" https://demos.creative-tim.com/argon-dashboard/pages/dashboard.html " target="_blank">
@@ -58,6 +58,17 @@
 						<i class="ni ni-circle-08 text-dark text-sm opacity-10"></i>
 					</div>
 					<span class="nav-link-text ms-1">Staff Pegawai</span>
+				</a>
+			</li>
+			<li class="nav-item mt-3">
+				<h6 class="ps-4 ms-2 text-uppercase font-weight-bolder opacity-6 text-xs">Quick Profile</h6>
+			</li>
+			<li class="nav-item">
+				<a class="nav-link active" href="">
+					<div class="icon icon-shape icon-sm border-radius-md me-2 d-flex align-items-center justify-content-center text-center">
+						<i class="ni ni-circle-08 text-dark text-sm opacity-10"></i>
+					</div>
+					<span class="nav-link-text ms-1">{{ Session::get('name') }} - {{ Session::get('username') }} <br> {{ Session::get('email') }}</span>
 				</a>
 			</li>
 		</ul>

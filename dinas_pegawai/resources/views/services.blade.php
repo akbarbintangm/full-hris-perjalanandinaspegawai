@@ -22,27 +22,54 @@
 		{{-- Navbar --}}
 		@include('layouts.navbar')
 		{{-- End Navbar --}}
-		<div class="container-fluid py-4">
+		<div class="container-fluid">
 			{{-- Content --}}
 			<div class="row">
-				<div class="col-xl">
-					<button class="btn btn-default text-dark" data-bs-target="#modalShow" data-bs-toggle="modal" type="button"><i class="fa fa-plus"></i> Tambah Jadwal Dinas</button>
+				<div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+				</div>
+				<div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+				</div>
+				<div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+				</div>
+				<div class="col-xl-3 col-sm-6 mb-xl-0 mb-4">
+					<div class="card">
+						<div class="card-body p-3">
+							<div class="row">
+								<div class="col-8">
+									<div class="numbers">
+										<p class="text-uppercase font-weight-bold mb-0 text-sm">Total Dinas</p>
+										<h5 class="font-weight-bolder count-total-dinas">
+											0
+										</h5>
+										{{-- <p class="mb-0">
+                                            <span class="text-success font-weight-bolder text-sm">+55%</span> since yesterday
+                                        </p> --}}
+									</div>
+								</div>
+								<div class="col-4 text-center">
+									<a class="icon icon-shape bg-gradient-primary shadow-primary add-data text-center" data-bs-target="#modalShow" data-bs-toggle="modal" data-type="add" type="button"><i aria-hidden="true" class="fa fa-plus text-lg"></i></a>
+								</div>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 			<div class="row mt-4">
 				<div class="col-xl">
 					<div class="card vh-100 p-3">
 						<div class="table-responsive">
-							<button class="btn btn-primary text-light" data-bs-target="#modalShow" data-bs-toggle="modal" type="button"><i class="fa fa-plus"></i> Tambah Jadwal Dinas</button>
+							<button class="btn btn-primary text-light add-data" data-bs-target="#modalShow" data-bs-toggle="modal" data-type="add" type="button"><i class="fa fa-plus"></i> Tambah Jadwal Dinas</button>
 							<table class="align-items-center mb-0 table">
 								<thead>
 									<tr>
 										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">No.
 										</th>
 										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Kota</th>
-										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">Tanggal</th>
-										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Keterangan</th>
-										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 text-center">Status</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Tanggal</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Keterangan</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Status</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Aksi</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Informasi</th>
 									</tr>
 								</thead>
 								<tbody></tbody>
@@ -55,15 +82,11 @@
 		</div>
 	</main>
 	<div aria-hidden="true" aria-labelledby="modalShowLabel" class="modal fade" id="modalShow" role="dialog">
-		<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
 					<h5 class="modal-title" id="modalShowLabel">
-						Form Perdinasan :
-						<b class="city-name"></b>
-						{{-- <div class="spinner-border text-primary" role="status">
-							<span class="visually-hidden">Loading...</span>
-						</div> --}}
+						Form Perdinasan
 					</h5>
 					<button aria-label="Close" class="btn-close button-close-modal" data-bs-dismiss="modal" type="button">
 						<span aria-hidden="true">&times;</span>
@@ -71,65 +94,129 @@
 				</div>
 				<div class="modal-body">
 					<div class="row">
-						<label class="form-label">Nama Pegawai</label>
-						<div class="col-lg">
-							<div class="form-control-wrap">
-								<select class="form-control staff-select" data-search="on" required></select>
+						<div class="col-lg old-data" data-id="0">
+							<label class="form-label h-5">Data Lama</label>
+							<div class="row">
+								<label class="form-label">Nama Pegawai</label>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<input class="form-control old-staff-select" readonly type="text">
+									</div>
+								</div>
+							</div>
+							<div class="row mt-2">
+								<label class="form-label">Kota</label>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<input class="form-control old-first-city-select" readonly type="text">
+									</div>
+								</div>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<input class="form-control old-last-city-select" readonly type="text">
+									</div>
+								</div>
+							</div>
+							<div class="row mt-2">
+								<label class="form-label">Tanggal</label>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<input class="form-control old-start-date-select" readonly type="text">
+									</div>
+								</div>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<input class="form-control old-last-date-select" readonly type="text">
+									</div>
+								</div>
+							</div>
+							<div class="row mt-2">
+								<label class="form-label">Keterangan</label>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<textarea class="form-control old-information" readonly rows="5"></textarea>
+									</div>
+								</div>
+							</div>
+							<div class="row mt-2 text-center">
+								<div class="col-lg mt-1 p-3 text-center">
+									<h5 class="font-weight-bold text-dark">Total Hari PerDin</h5>
+									<h3 class="text-dark"><b class="old-service-long">0</b> <b>Hari</b></h3>
+								</div>
+								<div class="col-lg mt-1 p-3 text-center">
+									<h5 class="font-weight-bold text-dark">Jarak Tempuh PerDin</h5>
+									<h3 class="text-dark"><b class="old-service-distance">0</b> <b>KM</b></h3>
+								</div>
+								<div class="col-lg mt-1 p-3 text-center">
+									<h5 class="font-weight-bold text-dark">Uang Saku PerDin</h5>
+									<h3 class="text-dark"><b>Rp.</b> <b class="old-service-money">0</b></h3>
+								</div>
 							</div>
 						</div>
-					</div>
-					<div class="row mt-2">
-						<label class="form-label">Kota</label>
-						<div class="col-lg">
-							<div class="form-control-wrap">
-								<select class="form-control first-city-select city-select" data-search="on" required></select>
+						<div class="col-lg add-or-edit-data">
+							<label class="form-label h-5">Data Baru</label>
+							<div class="row">
+								<label class="form-label">Nama Pegawai</label>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<select class="form-control staff-select" data-search="on" required></select>
+									</div>
+								</div>
 							</div>
-						</div>
-						<div class="col-lg">
-							<div class="form-control-wrap">
-								<select class="form-control last-city-select city-select" data-search="on" required></select>
+							<div class="row mt-2">
+								<label class="form-label">Kota</label>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<select class="form-control first-city-select city-select" data-search="on" required></select>
+									</div>
+								</div>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<select class="form-control last-city-select city-select" data-search="on" required></select>
+									</div>
+								</div>
 							</div>
-						</div>
-					</div>
-					<div class="row mt-2">
-						<label class="form-label">Tanggal</label>
-						<div class="col-lg">
-							<div class="form-control-wrap">
-								<input class="form-control start-date-select" placeholder="Silahkan Pilih Tanggal Mulai" required type="text">
+							<div class="row mt-2">
+								<label class="form-label">Tanggal</label>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<input class="form-control start-date-select" placeholder="Silahkan Pilih Tanggal Mulai" required type="text">
+									</div>
+								</div>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<input class="form-control end-date-select" placeholder="Silahkan Pilih Tanggal Berakhir" required type="text">
+									</div>
+								</div>
 							</div>
-						</div>
-						<div class="col-lg">
-							<div class="form-control-wrap">
-								<input class="form-control end-date-select" placeholder="Silahkan Pilih Tanggal Berakhir" required type="text">
+							<div class="row mt-2">
+								<label class="form-label">Keterangan</label>
+								<div class="col-lg mt-1">
+									<div class="form-control-wrap">
+										<textarea class="form-control information" required rows="5"></textarea>
+									</div>
+								</div>
 							</div>
-						</div>
-					</div>
-					<div class="row mt-2">
-						<label class="form-label">Keterangan</label>
-						<div class="col-lg">
-							<div class="form-control-wrap">
-								<textarea class="form-control information" required rows="5"></textarea>
+							<div class="row mt-2 text-center">
+								<div class="col-lg mt-1 p-3 text-center">
+									<h5 class="font-weight-bold text-dark">Total Hari PerDin</h5>
+									<h3 class="text-info"><b class="service-long">0</b> <b>Hari</b></h3>
+								</div>
+								<div class="col-lg mt-1 p-3 text-center">
+									<h5 class="font-weight-bold text-dark">Jarak Tempuh PerDin</h5>
+									<h3 class="text-info"><b class="service-distance">0</b> <b>KM</b></h3>
+								</div>
+								<div class="col-lg mt-1 p-3 text-center">
+									<h5 class="font-weight-bold text-dark">Uang Saku PerDin</h5>
+									<h3 class="text-info"><b>Rp.</b> <b class="service-money">0</b></h3>
+								</div>
 							</div>
-						</div>
-					</div>
-					<div class="row mt-2 text-center">
-						<div class="col-lg p-3 text-center">
-							<h5 class="font-weight-bold text-dark">Total Hari PerDin</h5>
-							<h3 class="text-info"><b class="service-long">0</b> <b>Hari</b></h3>
-						</div>
-						<div class="col-lg p-3 text-center">
-							<h5 class="font-weight-bold text-dark">Jarak PerDin</h5>
-							<h3 class="text-info"><b class="service-distance">0</b> <b>KM</b></h3>
-						</div>
-						<div class="col-lg p-3 text-center">
-							<h5 class="font-weight-bold text-dark">Uang Saku PerDin</h5>
-							<h3 class="text-info"><b>Rp.</b> <b class="service-money">0</b></h3>
 						</div>
 					</div>
 				</div>
 				<div class="modal-footer">
 					<button class="text-light btn bg-secondary" data-bs-dismiss="modal" type="button">Tutup</button>
-					<button class="text-light btn bg-danger delete-data-modal disabled" disabled type="button">Hapus Data</button>
+					<button class="text-light btn bg-danger delete-data-modal" data-id="0" type="button">Hapus Data</button>
 					<button class="text-light btn bg-primary save-data-modal" type="button">Simpan Data</button>
 				</div>
 			</div>
@@ -154,6 +241,15 @@
 			$('.service-distance').html(0);
 			$('.service-money').html(0);
 			$('.information').val(null);
+            $(".old-staff-select").val(null);
+            $(".old-start-date-select").val(null);
+            $(".old-end-date-select").val(null);
+            $(".old-first-city-select").val(null);
+            $(".old-last-city-select").val(null);
+            $('.old-service-long').html(0);
+            $('.old-service-distance').html(0);
+            $('.old-service-money').html(0);
+            $('.old-information').val(null);
 		}
 
 		function deg2rad(deg) {
@@ -184,7 +280,7 @@
 			}
 			var timeDiff = endDateVal.getTime() - startDateVal.getTime();
 			var daysDiff = Math.round(timeDiff / (1000 * 60 * 60 * 24));
-			return daysDiff;
+			return daysDiff + 1;
 		}
 
 		function calcMoneyFromDiffandDistance(distance, daysDiff) {
@@ -194,6 +290,33 @@
 			} else {
 				return daysDiff * moneySaved;
 			}
+		}
+
+		function reloadCount() {
+			$.ajaxSetup({
+				headers: {
+					'csrftoken': '{{ csrf_token() }}'
+				}
+			});
+			var token = '{{ Session::token() }}';
+			$.ajax({
+				url: '{{ route('count-perdinasan') }}',
+				method: 'GET',
+				_token: token,
+				async: true,
+				dataType: 'json',
+				beforeSend: function() {
+					$('.count-total-dinas').html(0);
+				},
+				success: function(data) {
+					if (data.code == 1) {
+						$('.count-total-dinas').html(data.count);
+					} else {
+						$('.count-total-dinas').html(0);
+					}
+				},
+				error: function(data, xhr, status, error) {}
+			});
 		}
 
 		function reloadTable() {
@@ -252,6 +375,18 @@
 								orderable: true,
 								searchable: true
 							},
+							{
+								data: 'aksi',
+								name: 'aksi',
+								orderable: false,
+								searchable: false
+							},
+							{
+								data: 'created_at',
+								name: 'created_at',
+								orderable: false,
+								searchable: false
+							},
 						]
 					});
 				},
@@ -289,10 +424,19 @@
 				var locationLastLatitude = arrayLastCity[1];
 				var locationLastLongitude = arrayLastCity[2];
 			}
-			var calcDiffDates = calcDiffDate(dateStart, dateEnd);
-			var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude,
-				locationLastLatitude, locationLastLongitude);
-			$('.service-long').html(calcDiffDates);
+            var calcDiffDates = calcDiffDate(dateStart, dateEnd);
+			var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
+            if (dateEnd <= dateStart) {
+                $('.service-long').html(0).addClass('text-danger').removeClass('text-info');
+                $('.start-date-select').addClass('is-invalid');
+                $('.end-date-select').addClass('is-invalid');
+                $('.save-data-modal').attr('disabled', 'disabled');
+            } else {
+                $('.service-long').html(calcDiffDates).addClass('text-info').removeClass('text-danger');
+                $('.start-date-select').removeClass('is-invalid');
+                $('.end-date-select').removeClass('is-invalid');
+                $('.save-data-modal').removeAttr('disabled', 'disabled');
+            }
 			$('.service-distance').html(getDistanceFromLatLonInKms);
 			$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
 		}
@@ -305,13 +449,20 @@
 			});
 			var token = '{{ Session::token() }}';
 			reloadTable();
+			reloadCount();
 			$('.city-select').select2({
+				dropdownParent: $('.modal'),
 				theme: 'bootstrap-5',
 				tags: true,
 				placeholder: 'Pilih Kota',
 				ajax: {
 					url: '{{ route('city-perdinasan') }}',
 					dataType: 'json',
+					data: function(params) {
+						return {
+							term: params.term
+						};
+					},
 					processResults: function(data) {
 						var options = [];
 						$.each(data, function(index, item) {
@@ -350,17 +501,20 @@
 						};
 					},
 					processResults: function(data) {
+						var options = [];
+						$.each(data, function(index, item) {
+							options.push({
+								id: item.id,
+								text: item.text,
+							});
+						});
 						return {
-							results: $.map(data, function(item) {
-								return {
-									text: item.text,
-									id: item.id
-								};
-							})
+							results: options
 						};
 					},
 					cache: true
-				}
+				},
+				templateSelection: formatUserSelection
 			});
 			var dateStart = $(".start-date-select").flatpickr();
 			var dateEnd = $(".end-date-select").flatpickr();
@@ -375,6 +529,21 @@
 			});
 			$(".last-city-select").on('change', function() {
 				actionInput();
+			});
+			$(document).on('click', '.edit-data', function(e) {
+				e.preventDefault();
+                var id = $(this).data('id');
+                $('.delete-data-modal').attr('data-id', id);
+                $('.delete-data-modal').show();
+				$('.old-data').show();
+                $('.old-data').attr('data-id', id);
+				$('.modal-dialog').addClass('modal-xl').removeClass('modal-lg');
+			});
+			$(document).on('click', '.add-data', function(e) {
+				e.preventDefault();
+				$('.old-data').hide().removeAttr('data-id');
+                $('.delete-data-modal').hide().removeAttr('data-id');
+				$('.modal-dialog').removeClass('modal-xl').addClass('modal-lg');
 			});
 			$(document).on('click', '.save-data-modal', function(e) {
 				e.preventDefault();
@@ -409,16 +578,16 @@
 						information: information,
 					},
 					beforeSend: function() {
-                        if(userStaffId != null &&dateStart != null &&dateEnd != null &&arrayFirstCity != null &&arrayLastCity != null &&serviceLong != null &&serviceDistance != null &&serviceMoney != null &&information != null) {
-                        } else {
-                            $('.spinner').addClass('show').removeClass('hide');
-                        }
+						if (userStaffId != null && dateStart != null && dateEnd != null && arrayFirstCity != null && arrayLastCity != null && serviceLong != null && serviceDistance != null && serviceMoney != null && information != null) {} else {
+							$('.spinner').addClass('show').removeClass('hide');
+						}
 					},
 					success: function(data) {
 						if (data.code == 1) {
 							$('.spinner').removeClass('show').addClass('hide');
 							$('.button-close-modal').trigger('click');
 							reloadTable();
+							reloadCount();
 							resetForm();
 							Swal.fire({
 								position: 'top-end',

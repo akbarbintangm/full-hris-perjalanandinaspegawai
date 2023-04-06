@@ -2,63 +2,28 @@
 
 namespace App\Http\Controllers\Auth;
 
-use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Routing\Redirector;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\View;
 use GuzzleHttp\Client;
 
 class LoginController extends Controller
 {
-    /* public function index()
-    {
-        return view('auth/login');
-    }
-
-    public function login(Request $request)
-    {
-        $request->validate([
-            'username' => 'required',
-            'password' => 'required'
-        ]);
-        $client = new Client();
-        $response = $client->request('POST', 'http://libra.akhdani.net:54125/api/auth/login/', [
-            'form_params' => [
-                'username' => $request->input('username'),
-                'password' => $request->input('password')
-            ]
-        ]);
-        $responseReply = json_decode($response->getBody(), true);
-        $body = $response->getBody()->getContents();
-        if ($responseReply) {
-            $data = json_decode($body, true);
-            $token = $data['data']['token'];
-            session(['token' => $token]);
-            return redirect()->route('dashboard');
-        } else {
-            return redirect()->route('auth-login')->with('danger', 'Username atau Password salah!');
-        }
-    }
-
-    public function logout()
-    {
-        session()->forget('token');
-        return redirect()
-            ->route('auth-login')
-            ->with('success', 'Terima kasih telah menggunakan aplikasi ini!');
-    } */
-
     public function index()
     {
         if (Session::has('token')) {
-            return redirect()->route('dashboard');
+            return redirect()->route('dashboard')->with(['info' => 'Selamat datang di Aplikasi PerDin! Mulai Mendata Jadwal Perdinasan skuy!']);
+        } else {
+            return view('auth/login')->with(['warning' => 'Anda harus Login terlebih dahulu.']);
         }
 
-        return view('auth/login');
+        return view('auth/login')->with(['info' => 'Selamat datang di Aplikasi PerDin!']);
     }
 
     public function login(Request $request)
@@ -83,14 +48,12 @@ class LoginController extends Controller
             Session::put('name', $data['nama']);
             Session::put('email', $data['email']);
             Session::put('id', $data['id']);
-            // return $response;
             return redirect()->route('dashboard');
         } catch (\GuzzleHttp\Exception\BadResponseException $e) {
             if ($e->getResponse()->getStatusCode() == 401) {
-                return redirect()->back()->withErrors(['error' => 'Invalid username or password']);
+                return redirect()->back()->with(['danger' => 'Invalid username or password']);
             }
-
-            return redirect()->back()->withErrors(['error' => 'Unable to login. Please try again later.']);
+            return redirect()->back()->with(['danger' => 'Gagal Login! Coba cek kembali nanti!']);
         }
     }
 
@@ -99,6 +62,6 @@ class LoginController extends Controller
         Session::forget('token');
         Session::flush();
 
-        return redirect()->route('auth-login');
+        return redirect()->route('auth-login')->with(['info' => 'Terima Kasih telah menggunakan Aplikasi PerDin!']);
     }
 }
