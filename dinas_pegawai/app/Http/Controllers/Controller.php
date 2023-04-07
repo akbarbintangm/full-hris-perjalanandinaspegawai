@@ -12,7 +12,6 @@ class Controller extends BaseController
     use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
 
     public $apiBaseUrl;
-    public $loginEndPoint;
 
     public function __construct()
     {

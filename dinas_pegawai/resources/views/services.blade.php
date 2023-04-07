@@ -126,7 +126,7 @@
 								</div>
 								<div class="col-lg mt-1">
 									<div class="form-control-wrap">
-										<input class="form-control old-last-date-select" readonly type="text">
+										<input class="form-control old-end-date-select" readonly type="text">
 									</div>
 								</div>
 							</div>
@@ -250,6 +250,7 @@
 			$('.old-service-distance').html(0);
 			$('.old-service-money').html(0);
 			$('.old-information').val(null);
+			$('.old-data').data('id', 0);
 		}
 
 		function deg2rad(deg) {
@@ -329,8 +330,8 @@
 				}
 			});
 			var token = '{{ Session::token() }}';
-            var urlGet = '{{ route('fetch-perdinasan', ['id' => ':id']) }}';
-            urlGet = urlGet.replace(':id', ids);
+			var urlGet = '{{ route('fetch-perdinasan', ['id' => ':id']) }}';
+			urlGet = urlGet.replace(':id', ids);
 			$.ajax({
 				url: urlGet,
 				method: 'GET',
@@ -349,6 +350,7 @@
 						$('.old-service-distance').html(data.service_distance);
 						$('.old-service-money').html(data.service_money);
 						$('.old-information').val(data.information);
+						$('.old-data').data('id', data.id);
 					} else {}
 				},
 				error: function(data, xhr, status, error) {
@@ -582,7 +584,7 @@
 				$('.modal-dialog').addClass('modal-xl').removeClass('modal-lg');
 				$('.save-data-modal').removeAttr('data-type').attr('data-type', 'edit');
 				resetForm();
-                reloadEditView(id);
+				reloadEditView(id);
 			});
 			$(document).on('click', '.add-data', function(e) {
 				e.preventDefault();
@@ -595,7 +597,7 @@
 			$(document).on('click', '.save-data-modal', function(e) {
 				e.preventDefault();
 				var dataTypeForm = $(this).data('type');
-				var fetchFormId = $(this).closest('.modal-lg').find('.old-data').data('id') || 0;
+				var fetchFormId = $('.old-data').data('id');
 				var userStaffId = $(".staff-select").val();
 				var dateStart = $(".start-date-select").val();
 				var dateEnd = $(".end-date-select").val();
@@ -617,15 +619,15 @@
 				var serviceDistance = $('.service-distance').html();
 				var serviceMoney = $('.service-money').html();
 				var informations = $('.information').val();
-				if (dataTypeForm == 'add') {
-					var urlForm = '{{ route('add-perdinasan') }}';
-				} else if (dataTypeForm == 'edit') {
+				if (dataTypeForm == 'edit') {
 					var urlForm = '{{ route('update-perdinasan', ['id' => ':id']) }}';
 					urlForm = urlForm.replace(':id', fetchFormId);
+				} else if (dataTypeForm == 'add') {
+					var urlForm = '{{ route('add-perdinasan') }}';
 				} else {
 					var urlForm = null;
 				}
-				if (dataTypeForm != null && urlForm != null && userStaffId != null && dateStart != null && dateEnd != null && arrayFirstCity != null && arrayLastCity != null && serviceLong != null && serviceDistance != null && serviceMoney != null && informations != null) {
+				if ( /* fetchFormId != null || */ dataTypeForm != null && urlForm != null && userStaffId != null && dateStart != null && dateEnd != null && arrayFirstCity != null && arrayLastCity != null && serviceLong != null && serviceDistance != null && serviceMoney != null && informations != null) {
 					$.ajax({
 						url: urlForm,
 						method: 'GET',
@@ -648,11 +650,11 @@
 						},
 						success: function(data) {
 							if (data.code == 1) {
-								$('.spinner').removeClass('show').addClass('hide');
-								$('.button-close-modal').trigger('click');
 								reloadTable();
 								reloadCount();
 								resetForm();
+								$('.spinner').removeClass('show').addClass('hide');
+								$('.button-close-modal').trigger('click');
 								Swal.fire({
 									position: 'top-end',
 									icon: 'success',
@@ -665,7 +667,7 @@
 								$('.spinner').removeClass('show').addClass('hide');
 								Swal.fire({
 									position: 'top-end',
-									icon: 'danger',
+									icon: 'error',
 									title: data.message,
 									showConfirmButton: false,
 									timer: 3000,
@@ -675,7 +677,7 @@
 								$('.spinner').removeClass('show').addClass('hide');
 								Swal.fire({
 									position: 'top-end',
-									icon: 'warning',
+									icon: 'info',
 									title: data.message,
 									showConfirmButton: false,
 									timer: 3000,
@@ -692,14 +694,101 @@
 					$('.spinner').removeClass('show').addClass('hide');
 					Swal.fire({
 						position: 'top-end',
-						icon: 'warning',
+						icon: 'info',
 						title: 'Input tidak boleh kosong semua!',
 						showConfirmButton: false,
 						timer: 3000,
 						toast: true
 					});
 				}
-
+			});
+			$(document).on('click', '.delete-data-modal', function(e) {
+				e.preventDefault();
+				var fetchFormId = $('.old-data').data('id');
+				var urlForm = '{{ route('delete-perdinasan', ['id' => ':id']) }}';
+				urlForm = urlForm.replace(':id', fetchFormId);
+				if (fetchFormId != null) {
+					Swal.fire({
+						title: 'Apakah Anda ingin menghapus Data Perdinasan ini? Data Dinas yang dihapus tidak bisa dikembalikan lagi.',
+						showDenyButton: true,
+						confirmButtonText: 'Hapus',
+						denyButtonText: 'Kembali',
+					}).then((result) => {
+						if (result.isConfirmed) {
+							$.ajax({
+								url: urlForm,
+								method: 'GET',
+								_token: token,
+								async: true,
+								dataType: 'json',
+								data: {},
+								beforeSend: function() {
+									$('.spinner').addClass('show').removeClass('hide');
+								},
+								success: function(data) {
+									if (data.code == 1) {
+										reloadTable();
+										reloadCount();
+										resetForm();
+										$('.spinner').removeClass('show').addClass('hide');
+										$('.button-close-modal').trigger('click');
+										Swal.fire({
+											position: 'top-end',
+											icon: 'success',
+											title: data.message,
+											showConfirmButton: false,
+											timer: 3000,
+											toast: true
+										});
+									} else if (data.code == 0) {
+										$('.spinner').removeClass('show').addClass('hide');
+										Swal.fire({
+											position: 'top-end',
+											icon: 'error',
+											title: data.message,
+											showConfirmButton: false,
+											timer: 3000,
+											toast: true
+										});
+									} else if (data.code == 2) {
+										$('.spinner').removeClass('show').addClass('hide');
+										Swal.fire({
+											position: 'top-end',
+											icon: 'info',
+											title: data.message,
+											showConfirmButton: false,
+											timer: 3000,
+											toast: true
+										});
+									}
+								},
+								error: function(data, xhr, status, error) {
+									errorMessageToast();
+									$('.spinner').removeClass('show').addClass('hide');
+								}
+							});
+						} else if (result.isDenied) {
+							Swal.fire({
+								position: 'top-end',
+								icon: 'info',
+								title: 'Data tidak dihapus',
+								showConfirmButton: false,
+								timer: 3000,
+								toast: true
+							});
+						}
+					});
+				} else {
+					$('.spinner').removeClass('show').addClass('hide');
+					Swal.fire({
+						position: 'top-end',
+						icon: 'info',
+						title: 'Data ID Tidak Ditemukan! Gagal Hapus!',
+						showConfirmButton: false,
+						timer: 3000,
+						toast: true
+					});
+				}
 			});
 		});
 	</script>

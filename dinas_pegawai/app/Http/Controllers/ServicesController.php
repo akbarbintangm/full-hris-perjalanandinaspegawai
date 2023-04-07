@@ -15,6 +15,11 @@ use GuzzleHttp\Client;
 
 class ServicesController extends Controller
 {
+    public function idp() {
+        $this->idp = Session::get('id');
+        return $this->idp;
+    }
+
     public function index()
     {
         if (Session::has('token')) {
@@ -114,7 +119,6 @@ class ServicesController extends Controller
     {
         if ($request['user_id'] != null && $request['date_start'] != null && $request['date_end'] != null && $request['first_city_id'] != null && $request['last_city_id'] != null && $request['service_long'] != null && $request['service_distance'] != null && $request['service_money'] != null && $request['information'] != null) {
             $client = new Client();
-            $id = Session::get('id');
             $response = $client->request('POST', 'http://libra.akhdani.net:54125/api/trx/perdin/', [
                 'form_params' => [
                     'nrp' => $request['user_id'],
@@ -126,7 +130,7 @@ class ServicesController extends Controller
                     'lama_hari' => $request['service_long'],
                     'maksud' => $request['information'],
                     'uang_saku' => $request['service_money'],
-                    'created_by_user_id' => $id,
+                    'created_by_user_id' => ServicesController::idp(),
                 ],
             ]);
             $responseReply = json_decode($response->getBody(), true);
@@ -160,13 +164,44 @@ class ServicesController extends Controller
         return json_encode($arrayStaffById);
     }
 
-    public function update(Request $request, $id)
+    public function update_perdinasan(Request $request, $id)
     {
-        //
+        if ($request['user_id'] != null && $request['date_start'] != null && $request['date_end'] != null && $request['first_city_id'] != null && $request['last_city_id'] != null && $request['service_long'] != null && $request['service_distance'] != null && $request['service_money'] != null && $request['information'] != null) {
+            $client = new Client();
+            $response = $client->request('PUT', 'http://libra.akhdani.net:54125/api/trx/perdin/'.$id, [
+                'form_params' => [
+                    'nrp' => $request['user_id'],
+                    'lokasi_id_asal' => $request['first_city_id'],
+                    'lokasi_id_tujuan' => $request['last_city_id'],
+                    'jarak' => $request['service_distance'],
+                    'tanggal_berangkat' => $request['date_start'],
+                    'tanggal_pulang' => $request['date_end'],
+                    'lama_hari' => $request['service_long'],
+                    'maksud' => $request['information'],
+                    'uang_saku' => $request['service_money'],
+                    'created_by_user_id' => ServicesController::idp(),
+                ],
+            ]);
+            $responseReply = json_decode($response->getBody(), true);
+            if ($responseReply) {
+                return json_encode(['code' => 1, 'message' => 'Form Perijinan berhasil diupdate!']);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Form Perijinan gagal diupdate!']);
+            }
+        } else {
+            return json_encode(['code' => 2, 'message' => 'Form Perijinan tidak boleh kosong!']);
+        }
     }
 
-    public function destroy(Request $request, $id)
+    public function delete_perdinasan(Request $request, $id)
     {
-        //
+        $client = new Client();
+        $response = $client->request('DELETE', 'http://libra.akhdani.net:54125/api/trx/perdin/'.$id);
+        $responseReply = json_decode($response->getBody(), true);
+        if ($responseReply) {
+            return json_encode(['code' => 1, 'message' => 'Form Perijinan berhasil dihapus!']);
+        } else {
+            return json_encode(['code' => 0, 'message' => 'Form Perijinan gagal dihapus!']);
+        }
     }
 }
