@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\View;
 use GuzzleHttp\Client;
+use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\ClientException;
 
 class LoginController extends Controller
 {
@@ -49,11 +51,18 @@ class LoginController extends Controller
             Session::put('email', $data['email']);
             Session::put('id', $data['id']);
             return redirect()->route('dashboard');
-        } catch (\GuzzleHttp\Exception\BadResponseException $e) {
-            if ($e->getResponse()->getStatusCode() == 401) {
-                return redirect()->back()->with(['danger' => 'Invalid username or password']);
+        } catch (ClientException $e) {
+            $response = $e->getResponse();
+            $statusCode = $response->getStatusCode();
+            if ($statusCode >= 400 && $statusCode < 500) {
+                $body = json_decode($response->getBody(), true);
+                $errorCode = $body['errorcode'];
+                $errorMessage = $body['message'];
+                $details = $body['details'];
+                return redirect()->back()->with(['danger' => $body['message']]);
             }
-            return redirect()->back()->with(['danger' => 'Gagal Login! Coba cek kembali nanti!']);
+        } catch (\Exception $e) {
+
         }
     }
 

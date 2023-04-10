@@ -439,14 +439,11 @@
 		}
 
 		function formatUser(user) {
-			if (!user.id) {
+			/* if (!user.id) {
 				return user.text;
 			}
-			var $user = $('<span></span>');
-			$user.text(user.text);
-			$user.append('<br><small>' + user.dataAttr.latitude + '</small>');
-			$user.append('<br><small>' + user.dataAttr.longitude + '</small>');
-			return $user;
+			return $user; */
+            return user.text;
 		}
 
 		function formatUserSelection(user) {
