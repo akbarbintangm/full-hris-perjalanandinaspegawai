@@ -7,7 +7,7 @@
 	<link href="{{ asset('assets/img/apple-icon.png') }}" rel="apple-touch-icon" sizes="76x76">
 	<link href="{{ asset('assets/img/favicon.png') }}" rel="icon" type="image/png">
 	<title>
-		@yield('title-page') - PerDin (Aplikasi Perijinan Dinas)
+		@yield('title-page') - PerDin (Aplikasi Perjalanan Dinas)
 	</title>
 	<meta content="{{ csrf_token() }}" name="csrf-token">
 	<link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />

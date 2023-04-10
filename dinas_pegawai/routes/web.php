@@ -6,7 +6,6 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\MasterLocationController;
 use App\Http\Controllers\MasterEmployeeController;
-use App\Http\Controllers\MasterReferenceController;
 use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\ApprovalServicesController;
 /*
@@ -19,10 +18,6 @@ use App\Http\Controllers\ApprovalServicesController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-// Route::get('/', function () {
-//     return view('welcome');
-// });
 
 Route::get('/reset', function() {
     $status1 = Artisan::call('route:clear');
@@ -67,6 +62,7 @@ Route::controller(LoginController::class)->group(function () {
     Route::controller(MasterLocationController::class)->group(function () {
         Route::get('/location', 'index')->name('locations');
         Route::get('/location/all', 'all_location')->name('all-locations');
+        Route::get('/location/count', 'count_location')->name('count-locations');
         Route::get('/location/add', 'add_location')->name('add-locations');
         Route::get('/location/fetch/{id}', 'fetch_location')->name('fetch-locations');
         Route::get('/location/update/{id}', 'update_location')->name('update-locations');
@@ -76,19 +72,11 @@ Route::controller(LoginController::class)->group(function () {
     Route::controller(MasterEmployeeController::class)->group(function () {
         Route::get('/employee', 'index')->name('employees');
         Route::get('/employee/all', 'all_employee')->name('all-employees');
+        Route::get('/employee/count', 'count_employee')->name('count-employees');
         Route::get('/employee/add', 'add_employee')->name('add-employees');
         Route::get('/employee/fetch/{id}', 'fetch_employee')->name('fetch-employees');
         Route::get('/employee/update/{id}', 'update_employee')->name('update-employees');
         Route::get('/employee/delete/{id}', 'delete_employee')->name('delete-employees');
-    });
-    /* Master Reference */
-    Route::controller(MasterReferenceController::class)->group(function () {
-        Route::get('/reference', 'index')->name('references');
-        Route::get('/reference/all', 'all_reference')->name('all-references');
-        Route::get('/reference/add', 'add_reference')->name('add-references');
-        Route::get('/reference/fetch/{id}', 'fetch_reference')->name('fetch-references');
-        Route::get('/reference/update/{id}', 'update_reference')->name('update-references');
-        Route::get('/reference/delete/{id}', 'delete_reference')->name('delete-references');
     });
     /* Services / Dinas */
     Route::controller(ServicesController::class)->group(function () {

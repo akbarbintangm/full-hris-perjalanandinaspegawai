@@ -1,1 +1,0 @@
-<button class="btn btn-primary text-light font-weight-bold edit-data" data-bs-target="#modalShow" data-bs-toggle="modal" data-id="{{ $id }}" data-type="edit" type="button"><i class="fa fa-edit"></i> Aksi</button>

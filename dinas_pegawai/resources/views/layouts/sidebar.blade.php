@@ -3,7 +3,7 @@
 		<i aria-hidden="true" class="fas fa-times text-secondary position-absolute end-0 d-none d-xl-none top-0 cursor-pointer p-3 opacity-5" id="iconSidenav"></i>
 		<a class="navbar-brand m-0" href=" https://demos.creative-tim.com/argon-dashboard/pages/dashboard.html " target="_blank">
 			<img alt="main_logo" class="navbar-brand-img h-100" src="{{ asset('assets/img/logo-ct-dark.png') }}">
-			<span class="ms-1 font-weight-bold">PerDin</span>
+			<span class="ms-1 font-weight-bold">Perjalanan Dinas</span>
 		</a>
 	</div>
 	<hr class="horizontal dark mt-0">
@@ -31,14 +31,6 @@
 						<i class="ni ni-send text-success text-sm opacity-10"></i>
 					</div>
 					<span class="nav-link-text ms-1">Approval Jadwal Dinas</span>
-				</a>
-			</li>
-			<li class="nav-item">
-				<a class="nav-link @yield('reference-link')" href="{{ route('references') }}">
-					<div class="icon icon-shape icon-sm border-radius-md me-2 d-flex align-items-center justify-content-center text-center">
-						<i class="ni ni-credit-card text-success text-sm opacity-10"></i>
-					</div>
-					<span class="nav-link-text ms-1">Reference</span>
 				</a>
 			</li>
 			<li class="nav-item mt-3">

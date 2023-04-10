@@ -68,8 +68,10 @@
 										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Tanggal</th>
 										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Keterangan</th>
 										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Status</th>
-										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Aksi</th>
-										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Informasi</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Dibuat Oleh &amp; Tanggal</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Lihat</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Edit</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Hapus</th>
 									</tr>
 								</thead>
 								<tbody></tbody>
@@ -216,7 +218,6 @@
 				</div>
 				<div class="modal-footer">
 					<button class="text-light btn bg-secondary" data-bs-dismiss="modal" type="button">Tutup</button>
-					<button class="text-light btn bg-danger delete-data-modal" data-id="0" type="button">Hapus Data</button>
 					<button class="text-light btn bg-primary save-data-modal" type="button">Simpan Data</button>
 				</div>
 			</div>
@@ -376,13 +377,9 @@
 				beforeSend: function() {
 					var table = $('.table').DataTable();
 					table.destroy();
-					// $('#loading-overlay').addClass("show");
-					// $("#loader").show().fadeIn('fast');
 					$('.spinner').addClass('show').removeClass('hide');
 				},
 				success: function(data) {
-					// $('#loading-overlay').removeClass("show");
-					// $("#loader").hide().fadeOut('slow');
 					$('.spinner').removeClass('show').addClass('hide');
 					table = $('.table').DataTable({
 						data: data,
@@ -417,14 +414,26 @@
 								searchable: true
 							},
 							{
-								data: 'aksi',
-								name: 'aksi',
+								data: 'created_at',
+								name: 'created_at',
 								orderable: false,
 								searchable: false
 							},
 							{
-								data: 'created_at',
-								name: 'created_at',
+								data: 'lihat',
+								name: 'lihat',
+								orderable: false,
+								searchable: false
+							},
+							{
+								data: 'edit',
+								name: 'edit',
+								orderable: false,
+								searchable: false
+							},
+							{
+								data: 'hapus',
+								name: 'hapus',
 								orderable: false,
 								searchable: false
 							},
@@ -436,18 +445,6 @@
 					$('.spinner').removeClass('show').addClass('hide');
 				}
 			});
-		}
-
-		function formatUser(user) {
-			/* if (!user.id) {
-				return user.text;
-			}
-			return $user; */
-            return user.text;
-		}
-
-		function formatUserSelection(user) {
-			return user.text;
 		}
 
 		function actionInput() {
@@ -467,7 +464,7 @@
 			}
 			var calcDiffDates = calcDiffDate(dateStart, dateEnd);
 			var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
-			if (dateEnd <= dateStart) {
+			if (dateEnd < dateStart) {
 				$('.service-long').html(0).addClass('text-danger').removeClass('text-info');
 				$('.start-date-select').addClass('is-invalid');
 				$('.end-date-select').addClass('is-invalid');
@@ -494,8 +491,8 @@
 			$('.city-select').select2({
 				dropdownParent: $('.modal'),
 				theme: 'bootstrap-5',
-				tags: true,
 				placeholder: 'Pilih Kota',
+				tags: true,
 				ajax: {
 					url: '{{ route('city-perdinasan') }}',
 					dataType: 'json',
@@ -524,8 +521,6 @@
 					},
 					cache: true
 				},
-				templateResult: formatUser,
-				templateSelection: formatUserSelection
 			});
 			$('.staff-select').select2({
 				dropdownParent: $('.modal'),
@@ -555,7 +550,6 @@
 					},
 					cache: true
 				},
-				templateSelection: formatUserSelection
 			});
 			var dateStart = $(".start-date-select").flatpickr();
 			var dateEnd = $(".end-date-select").flatpickr();
@@ -571,24 +565,34 @@
 			$(".last-city-select").on('change', function() {
 				actionInput();
 			});
+            $(document).on('click', '.view-data', function(e) {
+				e.preventDefault();
+				var id = $(this).data('id');
+				$('.old-data').show();
+				$('.old-data').attr('data-id', id);
+                $('.add-or-edit-data').hide();
+				$('.modal-dialog').addClass('modal-lg').removeClass('modal-xl');
+				$('.save-data-modal').removeAttr('data-type').hide();
+				resetForm();
+				reloadEditView(id);
+			});
 			$(document).on('click', '.edit-data', function(e) {
 				e.preventDefault();
 				var id = $(this).data('id');
-				$('.delete-data-modal').attr('data-id', id);
-				$('.delete-data-modal').show();
-				$('.old-data').show();
+				$('.old-data').hide();
 				$('.old-data').attr('data-id', id);
+                $('.add-or-edit-data').show();
 				$('.modal-dialog').addClass('modal-xl').removeClass('modal-lg');
-				$('.save-data-modal').removeAttr('data-type').attr('data-type', 'edit');
+				$('.save-data-modal').removeAttr('data-type').attr('data-type', 'edit').show();
 				resetForm();
 				reloadEditView(id);
 			});
 			$(document).on('click', '.add-data', function(e) {
 				e.preventDefault();
 				$('.old-data').hide().removeAttr('data-id');
-				$('.delete-data-modal').hide().removeAttr('data-id');
+                $('.add-or-edit-data').show();
 				$('.modal-dialog').removeClass('modal-xl').addClass('modal-lg');
-				$('.save-data-modal').removeAttr('data-type').attr('data-type', 'add');
+				$('.save-data-modal').removeAttr('data-type').attr('data-type', 'add').show();
 				resetForm();
 			});
 			$(document).on('click', '.save-data-modal', function(e) {
@@ -624,7 +628,7 @@
 				} else {
 					var urlForm = null;
 				}
-				if ( /* fetchFormId != null || */ dataTypeForm != null && urlForm != null && userStaffId != null && dateStart != null && dateEnd != null && arrayFirstCity != null && arrayLastCity != null && serviceLong != null && serviceDistance != null && serviceMoney != null && informations != null) {
+				if (dataTypeForm != null && urlForm != null && userStaffId != null && dateStart != null && dateEnd != null && arrayFirstCity != null && arrayLastCity != null && serviceLong != null && serviceDistance != null && serviceMoney != null && informations != null) {
 					$.ajax({
 						url: urlForm,
 						method: 'GET',
@@ -699,9 +703,9 @@
 					});
 				}
 			});
-			$(document).on('click', '.delete-data-modal', function(e) {
+			$(document).on('click', '.delete-data', function(e) {
 				e.preventDefault();
-				var fetchFormId = $('.old-data').data('id');
+				var fetchFormId = $(this).data('id');
 				var urlForm = '{{ route('delete-perdinasan', ['id' => ':id']) }}';
 				urlForm = urlForm.replace(':id', fetchFormId);
 				if (fetchFormId != null) {
