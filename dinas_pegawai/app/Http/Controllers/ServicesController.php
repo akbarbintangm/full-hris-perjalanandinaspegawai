@@ -155,10 +155,13 @@ class ServicesController extends Controller
         $arrayStaffById = [
             'code' => 1,
             'id' => $data['id'],
+            'id_staff' => $data['nrp'],
             'staff' => $data['nama_pegawai'],
             'start_date' => $data['tanggal_berangkat'],
             'end_date' => $data['tanggal_pulang'],
+            'id_first_city' => $data['lokasi_id_asal'],
             'first_city' => $data['lokasi_asal'],
+            'id_last_city' => $data['lokasi_id_tujuan'],
             'last_city' => $data['lokasi_tujuan'],
             'service_long' => $data['lama_hari'],
             'service_distance' => $data['jarak'],

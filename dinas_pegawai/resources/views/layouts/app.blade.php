@@ -18,7 +18,17 @@
 	<link href="{{ asset('assets/css/argon-dashboard.min.css') }}" id="pagestyle" rel="stylesheet" />
 	@yield('meta-link')
 	<style>
-		..navbar-vertical.navbar-expand-xs {
+		input:read-only,
+		input:disabled {
+			background-color: #ffffff !important;
+		}
+
+		textarea:read-only,
+		textarea:disabled {
+			background-color: #ffffff !important;
+		}
+
+		.navbar-vertical.navbar-expand-xs {
 			z-index: auto !important;
 		}
 
@@ -96,16 +106,16 @@
 	<script async defer src="https://buttons.github.io/buttons.js"></script>
 	<script src="{{ asset('assets/js/argon-dashboard.min.js?v=2.0.4') }}"></script>
 	<script>
-        function errorMessageToast() {
-            Swal.fire({
-                position: 'top-end',
-                icon: 'error',
-                title: 'Error permintaan ke Server, mohon ulangi sekali lagi.',
-                showConfirmButton: false,
-                timer: 5000,
-                toast: true
-            });
-        }
+		function errorMessageToast() {
+			Swal.fire({
+				position: 'top-end',
+				icon: 'error',
+				title: 'Error permintaan ke Server, mohon ulangi sekali lagi.',
+				showConfirmButton: false,
+				timer: 5000,
+				toast: true
+			});
+		}
 		$(document).ready(function() {
 			$.ajaxSetup({
 				headers: {

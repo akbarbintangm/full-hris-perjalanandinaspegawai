@@ -84,7 +84,7 @@
 		</div>
 	</main>
 	<div aria-hidden="true" aria-labelledby="modalShowLabel" class="modal fade" id="modalShow" role="dialog">
-		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable" role="document">
+		<div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
 			<div class="modal-content">
 				<div class="modal-header">
 					<h5 class="modal-title" id="modalShowLabel">
@@ -218,7 +218,9 @@
 				</div>
 				<div class="modal-footer">
 					<button class="text-light btn bg-secondary" data-bs-dismiss="modal" type="button">Tutup</button>
+                    <button class="text-light btn bg-warning reset-data-modal" type="button">Reset Ke Awal</button>
 					<button class="text-light btn bg-primary save-data-modal" type="button">Simpan Data</button>
+					<button class="text-light btn bg-primary update-data-modal" type="button">Update Data</button>
 				</div>
 			</div>
 		</div>
@@ -324,7 +326,7 @@
 			});
 		}
 
-		function reloadEditView(ids) {
+		function reloadFormView(ids) {
 			$.ajaxSetup({
 				headers: {
 					'csrftoken': '{{ csrf_token() }}'
@@ -352,6 +354,47 @@
 						$('.old-service-money').html(data.service_money);
 						$('.old-information').val(data.information);
 						$('.old-data').data('id', data.id);
+					} else {}
+				},
+				error: function(data, xhr, status, error) {
+					errorMessageToast();
+					$('.spinner').removeClass('show').addClass('hide');
+				}
+			});
+		}
+
+        function reloadEditView(ids) {
+			$.ajaxSetup({
+				headers: {
+					'csrftoken': '{{ csrf_token() }}'
+				}
+			});
+			var token = '{{ Session::token() }}';
+			var urlGet = '{{ route('fetch-perdinasan', ['id' => ':id']) }}';
+			urlGet = urlGet.replace(':id', ids);
+			$.ajax({
+				url: urlGet,
+				method: 'GET',
+				_token: token,
+				async: true,
+				dataType: 'json',
+				beforeSend: function() {},
+				success: function(data) {
+					if (data.code == 1) {
+                        var optionStaff = $("<option selected></option>").val(data.id_staff).text(data.staff);
+                        var optionFirstCity = $("<option selected></option>").val(data.id_first_city).text(data.first_city);
+                        var optionLastCity = $("<option selected></option>").val(data.id_last_city).text(data.last_city);
+						$(".staff-select").append(optionStaff).trigger("change");
+						$(".start-date-select").val(data.start_date);
+						$(".end-date-select").val(data.end_date);
+						$(".first-city-select").append(optionFirstCity).trigger("change");
+						$(".last-city-select").append(optionLastCity).trigger("change");
+						$('.service-long').html(data.service_long);
+						$('.service-distance').html(data.service_distance);
+						$('.service-money').html(data.service_money);
+						$('.information').val(data.information);
+						$('.old-data').data('id', data.id);
+                        $('.reset-data-modal').data('id', data.id);
 					} else {}
 				},
 				error: function(data, xhr, status, error) {
@@ -479,16 +522,8 @@
 			$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
 		}
 
-		$(document).ready(function() {
-			$.ajaxSetup({
-				headers: {
-					'csrftoken': '{{ csrf_token() }}'
-				}
-			});
-			var token = '{{ Session::token() }}';
-			reloadTable();
-			reloadCount();
-			$('.city-select').select2({
+        function reloadCitySelect() {
+            $('.city-select').select2({
 				dropdownParent: $('.modal'),
 				theme: 'bootstrap-5',
 				placeholder: 'Pilih Kota',
@@ -522,7 +557,10 @@
 					cache: true
 				},
 			});
-			$('.staff-select').select2({
+        }
+
+        function reloadStaffSelect() {
+            $('.staff-select').select2({
 				dropdownParent: $('.modal'),
 				placeholder: 'Pilih Pegawai',
 				theme: 'bootstrap-5',
@@ -551,6 +589,19 @@
 					cache: true
 				},
 			});
+        }
+
+		$(document).ready(function() {
+			$.ajaxSetup({
+				headers: {
+					'csrftoken': '{{ csrf_token() }}'
+				}
+			});
+			var token = '{{ Session::token() }}';
+			reloadTable();
+			reloadCount();
+            reloadStaffSelect();
+            reloadCitySelect();
 			var dateStart = $(".start-date-select").flatpickr();
 			var dateEnd = $(".end-date-select").flatpickr();
 			$(".start-date-select").on('change', function() {
@@ -565,15 +616,21 @@
 			$(".last-city-select").on('change', function() {
 				actionInput();
 			});
-            $(document).on('click', '.view-data', function(e) {
+			$(document).on('click', '.view-data', function(e) {
 				e.preventDefault();
 				var id = $(this).data('id');
 				$('.old-data').show();
 				$('.old-data').attr('data-id', id);
-                $('.add-or-edit-data').hide();
-				$('.modal-dialog').addClass('modal-lg').removeClass('modal-xl');
-				$('.save-data-modal').removeAttr('data-type').hide();
+				$('.add-or-edit-data').hide();
+				$('.modal-dialog');
+				$('.save-data-modal').hide();
+				$('.update-data-modal').hide();
 				resetForm();
+				reloadFormView(id);
+			});
+            $(document).on('click', '.reset-data-modal', function(e) {
+				e.preventDefault();
+				var id = $(this).data('id');
 				reloadEditView(id);
 			});
 			$(document).on('click', '.edit-data', function(e) {
@@ -581,23 +638,125 @@
 				var id = $(this).data('id');
 				$('.old-data').hide();
 				$('.old-data').attr('data-id', id);
-                $('.add-or-edit-data').show();
-				$('.modal-dialog').addClass('modal-xl').removeClass('modal-lg');
-				$('.save-data-modal').removeAttr('data-type').attr('data-type', 'edit').show();
+				$('.add-or-edit-data').show();
+				$('.modal-dialog');
+				$('.save-data-modal').hide();
+				$('.update-data-modal').show();
+                $('.reset-data-modal').show();
 				resetForm();
 				reloadEditView(id);
 			});
 			$(document).on('click', '.add-data', function(e) {
 				e.preventDefault();
 				$('.old-data').hide().removeAttr('data-id');
-                $('.add-or-edit-data').show();
-				$('.modal-dialog').removeClass('modal-xl').addClass('modal-lg');
-				$('.save-data-modal').removeAttr('data-type').attr('data-type', 'add').show();
+				$('.add-or-edit-data').show();
+				$('.modal-dialog');
+				$('.save-data-modal').show();
+				$('.update-data-modal').hide();
+                $('.reset-data-modal').hide();
 				resetForm();
 			});
 			$(document).on('click', '.save-data-modal', function(e) {
 				e.preventDefault();
-				var dataTypeForm = $(this).data('type');
+				var userStaffId = $(".staff-select").val();
+				var dateStart = $(".start-date-select").val();
+				var dateEnd = $(".end-date-select").val();
+				var firstCity = $(".first-city-select").val();
+				if (firstCity != null) {
+					var arrayFirstCity = firstCity.split('/');
+					var locationStartId = arrayFirstCity[0];
+				} else {
+					var locationStartId = null;
+				}
+				var lastCity = $(".last-city-select").val();
+				if (lastCity != null) {
+					var arrayLastCity = lastCity.split('/');
+					var locationLastId = arrayLastCity[0];
+				} else {
+					var locationLastId = null;
+				}
+				var serviceLong = $('.service-long').html();
+				var serviceDistance = $('.service-distance').html();
+				var serviceMoney = $('.service-money').html();
+				var informations = $('.information').val();
+				var urlForm = '{{ route('add-perdinasan') }}';
+				if (userStaffId != null && dateStart != null && dateEnd != null && arrayFirstCity != null && arrayLastCity != null && serviceLong != null && serviceDistance != null && serviceMoney != null && informations != null) {
+					$.ajax({
+						url: urlForm,
+						method: 'GET',
+						_token: token,
+						async: true,
+						dataType: 'json',
+						data: {
+							user_id: userStaffId,
+							date_start: dateStart,
+							date_end: dateEnd,
+							first_city_id: locationStartId,
+							last_city_id: locationLastId,
+							service_long: serviceLong,
+							service_distance: serviceDistance,
+							service_money: serviceMoney,
+							information: informations,
+						},
+						beforeSend: function() {
+							$('.spinner').addClass('show').removeClass('hide');
+						},
+						success: function(data) {
+							if (data.code == 1) {
+								reloadTable();
+								reloadCount();
+								resetForm();
+								$('.spinner').removeClass('show').addClass('hide');
+								$('.button-close-modal').trigger('click');
+								Swal.fire({
+									position: 'top-end',
+									icon: 'success',
+									title: data.message,
+									showConfirmButton: false,
+									timer: 3000,
+									toast: true
+								});
+							} else if (data.code == 0) {
+								$('.spinner').removeClass('show').addClass('hide');
+								Swal.fire({
+									position: 'top-end',
+									icon: 'error',
+									title: data.message,
+									showConfirmButton: false,
+									timer: 3000,
+									toast: true
+								});
+							} else if (data.code == 2) {
+								$('.spinner').removeClass('show').addClass('hide');
+								Swal.fire({
+									position: 'top-end',
+									icon: 'info',
+									title: data.message,
+									showConfirmButton: false,
+									timer: 3000,
+									toast: true
+								});
+							}
+						},
+						error: function(data, xhr, status, error) {
+							errorMessageToast();
+							$('.spinner').removeClass('show').addClass('hide');
+						}
+					});
+				} else {
+					$('.spinner').removeClass('show').addClass('hide');
+					Swal.fire({
+						position: 'top-end',
+						icon: 'info',
+						title: 'Input tidak boleh kosong semua!',
+						showConfirmButton: false,
+						timer: 3000,
+						toast: true
+					});
+				}
+			});
+			$(document).on('click', '.update-data-modal', function(e) {
+				e.preventDefault();
 				var fetchFormId = $('.old-data').data('id');
 				var userStaffId = $(".staff-select").val();
 				var dateStart = $(".start-date-select").val();
@@ -620,15 +779,9 @@
 				var serviceDistance = $('.service-distance').html();
 				var serviceMoney = $('.service-money').html();
 				var informations = $('.information').val();
-				if (dataTypeForm == 'edit') {
-					var urlForm = '{{ route('update-perdinasan', ['id' => ':id']) }}';
-					urlForm = urlForm.replace(':id', fetchFormId);
-				} else if (dataTypeForm == 'add') {
-					var urlForm = '{{ route('add-perdinasan') }}';
-				} else {
-					var urlForm = null;
-				}
-				if (dataTypeForm != null && urlForm != null && userStaffId != null && dateStart != null && dateEnd != null && arrayFirstCity != null && arrayLastCity != null && serviceLong != null && serviceDistance != null && serviceMoney != null && informations != null) {
+				var urlForm = '{{ route('update-perdinasan', ['id' => ':id']) }}';
+				urlForm = urlForm.replace(':id', fetchFormId);
+				if (fetchFormId != null && userStaffId != null && dateStart != null && dateEnd != null && arrayFirstCity != null && arrayLastCity != null && serviceLong != null && serviceDistance != null && serviceMoney != null && informations != null) {
 					$.ajax({
 						url: urlForm,
 						method: 'GET',
