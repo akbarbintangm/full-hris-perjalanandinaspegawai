@@ -20,6 +20,11 @@ class MasterEmployeeController extends Controller
         return $this->idp;
     }
 
+    public function tokens() {
+        $this->tokens = Session::get('token');
+        return $this->tokens;
+    }
+
     public function index()
     {
         if (Session::has('token')) {
@@ -67,6 +72,10 @@ class MasterEmployeeController extends Controller
         if ($request['nama'] != null && $request['nip'] != null && $request['email'] != null && $request['tanggal_lahir'] != null && $request['jabatan'] != null && $request['unit_kerja'] != null) {
             $client = new Client();
             $response = $client->request('POST', 'http://libra.akhdani.net:54125/api/master/pegawai/', [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . MasterEmployeeController::tokens(),
+                    'Accept' => 'application/json',
+                ],
                 'form_params' => [
                     'nama' => $request['nama'],
                     'nip' => $request['nip'],
@@ -109,6 +118,10 @@ class MasterEmployeeController extends Controller
         if ($request['nama'] != null && $request['nip'] != null && $request['email'] != null && $request['tanggal_lahir'] != null && $request['jabatan'] != null && $request['unit_kerja'] != null) {
             $client = new Client();
             $response = $client->request('PUT', 'http://libra.akhdani.net:54125/api/master/pegawai/'.$id, [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . MasterEmployeeController::tokens(),
+                    'Accept' => 'application/json',
+                ],
                 'form_params' => [
                     'nama' => $request['nama'],
                     'nip' => $request['nip'],
@@ -132,7 +145,12 @@ class MasterEmployeeController extends Controller
     public function delete_employee(Request $request, $id)
     {
         $client = new Client();
-        $response = $client->request('DELETE', 'http://libra.akhdani.net:54125/api/master/pegawai/'.$id);
+        $response = $client->request('DELETE', 'http://libra.akhdani.net:54125/api/master/pegawai/'.$id, [
+            'headers' => [
+                'Authorization' => 'Bearer ' . MasterEmployeeController::tokens(),
+                'Accept' => 'application/json',
+            ],
+        ]);
         $responseReply = json_decode($response->getBody(), true);
         if ($responseReply) {
             return json_encode(['code' => 1, 'message' => 'Data Pegawai berhasil dihapus!']);

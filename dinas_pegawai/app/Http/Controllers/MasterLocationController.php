@@ -20,6 +20,11 @@ class MasterLocationController extends Controller
         return $this->idp;
     }
 
+    public function tokens() {
+        $this->tokens = Session::get('token');
+        return $this->tokens;
+    }
+
     public function index()
     {
         if (Session::has('token')) {
@@ -74,6 +79,10 @@ class MasterLocationController extends Controller
         if ($request['nama_kota'] != null && $request['kab_kota'] != null && $request['provinsi'] != null && $request['pulau'] != null && $request['negara'] != null && $request['isln'] != null && $request['latitude'] != null && $request['longitude'] != null && $request['active'] != null) {
             $client = new Client();
             $response = $client->request('POST', 'http://libra.akhdani.net:54125/api/master/lokasi/', [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . MasterLocationController::tokens(),
+                    'Accept' => 'application/json',
+                ],
                 'form_params' => [
                     'nama' => $request['nama_kota'],
                     'kabkota' => $request['kab_kota'],
@@ -125,6 +134,10 @@ class MasterLocationController extends Controller
         if ($request['nama_kota'] != null && $request['kab_kota'] != null && $request['provinsi'] != null && $request['pulau'] != null && $request['negara'] != null && $request['isln'] != null && $request['latitude'] != null && $request['longitude'] != null && $request['active'] != null) {
             $client = new Client();
             $response = $client->request('PUT', 'http://libra.akhdani.net:54125/api/master/lokasi/'.$id, [
+                'headers' => [
+                    'Authorization' => 'Bearer ' . MasterLocationController::tokens(),
+                    'Accept' => 'application/json',
+                ],
                 'form_params' => [
                     'nama' => $request['nama_kota'],
                     'kabkota' => $request['kab_kota'],
@@ -151,7 +164,12 @@ class MasterLocationController extends Controller
     public function delete_location(Request $request, $id)
     {
         $client = new Client();
-        $response = $client->request('DELETE', 'http://libra.akhdani.net:54125/api/master/lokasi/'.$id);
+        $response = $client->request('DELETE', 'http://libra.akhdani.net:54125/api/master/lokasi/'.$id, [
+            'headers' => [
+                'Authorization' => 'Bearer ' . MasterLocationController::tokens(),
+                'Accept' => 'application/json',
+            ],
+        ]);
         $responseReply = json_decode($response->getBody(), true);
         if ($responseReply) {
             return json_encode(['code' => 1, 'message' => 'Lokasi berhasil dihapus!']);
