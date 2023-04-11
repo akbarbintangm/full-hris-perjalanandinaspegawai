@@ -19,7 +19,8 @@ class Controller extends BaseController
         $this->loginEndPoint = implode('/', [$this->apiBaseUrl, 'auth', 'login']);
         $this->locationEndPoint = implode('/', [$this->apiBaseUrl, 'master', 'lokasi', 'list']);
         $this->locationFromEndPoint = implode('/', [$this->apiBaseUrl, 'master', 'lokasi']);
-        $this->staffEndPoint = implode('/', [$this->apiBaseUrl, 'master', 'pegawai', 'list']);
+        $this->employeeEndPoint = implode('/', [$this->apiBaseUrl, 'master', 'pegawai', 'list']);
+        $this->employeeFromEndPoint = implode('/', [$this->apiBaseUrl, 'master', 'pegawai']);
         $this->servicesEndPoint = implode('/', [$this->apiBaseUrl, 'trx', 'perdin', 'list']);
         $this->servicesFormEndPoint = implode('/', [$this->apiBaseUrl, 'trx', 'perdin']);
     }

@@ -84,7 +84,6 @@ class MasterLocationController extends Controller
                     'lat' => $request['latitude'],
                     'lon' => $request['longitude'],
                     'isactive' => $request['active'],
-                    // 'created_by_user_id' => MasterLocationController::idp(),
                 ],
             ]);
             $responseReply = json_decode($response->getBody(), true);
