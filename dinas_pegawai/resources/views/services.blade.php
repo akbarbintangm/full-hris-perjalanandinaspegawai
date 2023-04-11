@@ -69,9 +69,7 @@
 										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Keterangan</th>
 										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Status</th>
 										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Dibuat Oleh &amp; Tanggal</th>
-										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Lihat</th>
-										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Edit</th>
-										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Hapus</th>
+										<th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Aksi</th>
 									</tr>
 								</thead>
 								<tbody></tbody>
@@ -218,7 +216,7 @@
 				</div>
 				<div class="modal-footer">
 					<button class="text-light btn bg-secondary" data-bs-dismiss="modal" type="button">Tutup</button>
-                    <button class="text-light btn bg-warning reset-data-modal" type="button">Reset Ke Awal</button>
+					<button class="text-light btn bg-warning reset-data-modal" type="button">Reset Ke Awal</button>
 					<button class="text-light btn bg-primary save-data-modal" type="button">Simpan Data</button>
 					<button class="text-light btn bg-primary update-data-modal" type="button">Update Data</button>
 				</div>
@@ -363,7 +361,7 @@
 			});
 		}
 
-        function reloadEditView(ids) {
+		function reloadEditView(ids) {
 			$.ajaxSetup({
 				headers: {
 					'csrftoken': '{{ csrf_token() }}'
@@ -378,12 +376,15 @@
 				_token: token,
 				async: true,
 				dataType: 'json',
-				beforeSend: function() {},
+				beforeSend: function() {
+					$('.update-data-modal').attr('disabled', 'disabled');
+					$('.reset-data-modal').removeAttr('data-id').attr('disabled', 'disabled');
+				},
 				success: function(data) {
 					if (data.code == 1) {
-                        var optionStaff = $("<option selected></option>").val(data.id_staff).text(data.staff);
-                        var optionFirstCity = $("<option selected></option>").val(data.id_first_city).text(data.first_city);
-                        var optionLastCity = $("<option selected></option>").val(data.id_last_city).text(data.last_city);
+						var optionStaff = $("<option selected></option>").val(data.id_staff).text(data.staff);
+						var optionFirstCity = $("<option selected></option>").val(data.id_first_city).text(data.first_city);
+						var optionLastCity = $("<option selected></option>").val(data.id_last_city).text(data.last_city);
 						$(".staff-select").append(optionStaff).trigger("change");
 						$(".start-date-select").val(data.start_date);
 						$(".end-date-select").val(data.end_date);
@@ -394,7 +395,8 @@
 						$('.service-money').html(data.service_money);
 						$('.information').val(data.information);
 						$('.old-data').data('id', data.id);
-                        $('.reset-data-modal').data('id', data.id);
+						$('.update-data-modal').removeAttr('disabled', 'disabled');
+						$('.reset-data-modal').data('id', data.id).removeAttr('disabled', 'disabled');
 					} else {}
 				},
 				error: function(data, xhr, status, error) {
@@ -463,6 +465,12 @@
 								searchable: false
 							},
 							{
+								data: 'aksi',
+								name: 'aksi',
+								orderable: false,
+								searchable: false
+							},
+							/* {
 								data: 'lihat',
 								name: 'lihat',
 								orderable: false,
@@ -479,7 +487,7 @@
 								name: 'hapus',
 								orderable: false,
 								searchable: false
-							},
+							}, */
 						]
 					});
 				},
@@ -491,39 +499,111 @@
 		}
 
 		function actionInput() {
-			var dateStart = $(".start-date-select").val();
-			var dateEnd = $(".end-date-select").val();
-			var firstCity = $(".first-city-select").val();
-			if (firstCity != null) {
-				var arrayFirstCity = firstCity.split('/');
+			var dateStart = $(".start-date-select");
+			var dateEnd = $(".end-date-select");
+			var firstCity = $(".first-city-select");
+			var lastCity = $(".last-city-select");
+			var informationArea = $(".information");
+			var staffSelect = $(".staff-select");
+			var fetchFormId = $('.old-data').data('id');
+			var serviceDistance = $('.service-distance');
+			var serviceLong = $('.service-long');
+			var serviceMoney = $('.service-money');
+			if (staffSelect.val() != null) {
+				staffSelect.removeClass('is-invalid');
+			} else {
+				staffSelect.addClass('is-invalid');
+			}
+			if (informationArea.val() != null) {
+				informationArea.removeClass('is-invalid');
+			} else {
+				informationArea.addClass('is-invalid');
+			}
+			if (dateStart.val() != null) {
+				dateStart.removeClass('is-invalid');
+			} else {
+				dateStart.addClass('is-invalid');
+				serviceLong.html(0);
+			}
+			if (dateEnd.val() != null) {
+				dateEnd.removeClass('is-invalid');
+			} else {
+				dateEnd.addClass('is-invalid');
+				serviceLong.html(0);
+			}
+			if (firstCity.val() != null) {
+				var arrayFirstCity = firstCity.val().split('/');
 				var locationStartLatitude = arrayFirstCity[1];
 				var locationStartLongitude = arrayFirstCity[2];
+				firstCity.removeClass('is-invalid');
 			}
-			var lastCity = $(".last-city-select").val();
-			if (lastCity != null) {
-				var arrayLastCity = lastCity.split('/');
+			if (lastCity.val() != null) {
+				var arrayLastCity = lastCity.val().split('/');
 				var locationLastLatitude = arrayLastCity[1];
 				var locationLastLongitude = arrayLastCity[2];
+				lastCity.removeClass('is-invalid');
 			}
-			var calcDiffDates = calcDiffDate(dateStart, dateEnd);
+			firstCity.on('change', function() {
+				if (lastCity.val() == firstCity.val()) {
+					firstCity.addClass('is-invalid');
+					lastCity.addClass('is-invalid');
+				} else {
+					if (fetchFormId == 0 || fetchFormId == undefined || fetchFormId == null) {
+						if (lastCity.val() == null) {
+							lastCity.addClass('is-invalid');
+						} else {
+							lastCity.removeClass('is-invalid');
+						}
+					} else {
+						if (serviceDistance.html() != null) {
+							lastCity.removeClass('is-invalid');
+						} else {
+							lastCity.addClass('is-invalid');
+						}
+					}
+				}
+			});
+			lastCity.on('change', function() {
+				if (lastCity.val() == firstCity.val()) {
+					firstCity.addClass('is-invalid');
+					lastCity.addClass('is-invalid');
+				} else {
+					if (fetchFormId == 0 || fetchFormId == undefined || fetchFormId == null) {
+						if (firstCity.val() == null) {
+							firstCity.addClass('is-invalid');
+						} else {
+							firstCity.removeClass('is-invalid');
+						}
+					} else {
+						if (serviceDistance.html() != null) {
+							firstCity.removeClass('is-invalid');
+						} else {
+							firstCity.addClass('is-invalid');
+						}
+					}
+				}
+			});
+			var calcDiffDates = calcDiffDate(dateStart.val(), dateEnd.val());
 			var getDistanceFromLatLonInKms = getDistanceFromLatLonInKm(locationStartLatitude, locationStartLongitude, locationLastLatitude, locationLastLongitude);
-			if (dateEnd < dateStart) {
-				$('.service-long').html(0).addClass('text-danger').removeClass('text-info');
-				$('.start-date-select').addClass('is-invalid');
-				$('.end-date-select').addClass('is-invalid');
+			if (dateEnd.val() < dateStart.val()) {
+				serviceLong.html(0).addClass('text-danger').removeClass('text-info');
+				dateStart.addClass('is-invalid');
+				dateEnd.addClass('is-invalid');
 				$('.save-data-modal').attr('disabled', 'disabled');
+				$('.update-data-modal').attr('disabled', 'disabled');
 			} else {
-				$('.service-long').html(calcDiffDates).addClass('text-info').removeClass('text-danger');
-				$('.start-date-select').removeClass('is-invalid');
-				$('.end-date-select').removeClass('is-invalid');
+				serviceLong.html(calcDiffDates).addClass('text-info').removeClass('text-danger');
+				dateStart.removeClass('is-invalid');
+				dateEnd.removeClass('is-invalid');
 				$('.save-data-modal').removeAttr('disabled', 'disabled');
+				$('.update-data-modal').removeAttr('disabled', 'disabled');
 			}
-			$('.service-distance').html(getDistanceFromLatLonInKms);
-			$('.service-money').html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
+			serviceDistance.html(getDistanceFromLatLonInKms);
+			serviceMoney.html(calcMoneyFromDiffandDistance(getDistanceFromLatLonInKms, calcDiffDates));
 		}
 
-        function reloadCitySelect() {
-            $('.city-select').select2({
+		function reloadCitySelect() {
+			$('.city-select').select2({
 				dropdownParent: $('.modal'),
 				theme: 'bootstrap-5',
 				placeholder: 'Pilih Kota',
@@ -557,10 +637,10 @@
 					cache: true
 				},
 			});
-        }
+		}
 
-        function reloadStaffSelect() {
-            $('.staff-select').select2({
+		function reloadStaffSelect() {
+			$('.staff-select').select2({
 				dropdownParent: $('.modal'),
 				placeholder: 'Pilih Pegawai',
 				theme: 'bootstrap-5',
@@ -589,7 +669,7 @@
 					cache: true
 				},
 			});
-        }
+		}
 
 		$(document).ready(function() {
 			$.ajaxSetup({
@@ -600,10 +680,13 @@
 			var token = '{{ Session::token() }}';
 			reloadTable();
 			reloadCount();
-            reloadStaffSelect();
-            reloadCitySelect();
+			reloadStaffSelect();
+			reloadCitySelect();
 			var dateStart = $(".start-date-select").flatpickr();
 			var dateEnd = $(".end-date-select").flatpickr();
+			$(".staff-select").on('change', function() {
+				actionInput();
+			});
 			$(".start-date-select").on('change', function() {
 				actionInput();
 			});
@@ -616,6 +699,9 @@
 			$(".last-city-select").on('change', function() {
 				actionInput();
 			});
+			$(".information").on('keyup', function() {
+				actionInput();
+			});
 			$(document).on('click', '.view-data', function(e) {
 				e.preventDefault();
 				var id = $(this).data('id');
@@ -625,13 +711,15 @@
 				$('.modal-dialog');
 				$('.save-data-modal').hide();
 				$('.update-data-modal').hide();
+				$('.reset-data-modal').hide();
 				resetForm();
 				reloadFormView(id);
 			});
-            $(document).on('click', '.reset-data-modal', function(e) {
+			$(document).on('click', '.reset-data-modal', function(e) {
 				e.preventDefault();
 				var id = $(this).data('id');
 				reloadEditView(id);
+				actionInput();
 			});
 			$(document).on('click', '.edit-data', function(e) {
 				e.preventDefault();
@@ -642,9 +730,10 @@
 				$('.modal-dialog');
 				$('.save-data-modal').hide();
 				$('.update-data-modal').show();
-                $('.reset-data-modal').show();
+				$('.reset-data-modal').show();
 				resetForm();
 				reloadEditView(id);
+				// actionInput();
 			});
 			$(document).on('click', '.add-data', function(e) {
 				e.preventDefault();
@@ -653,8 +742,9 @@
 				$('.modal-dialog');
 				$('.save-data-modal').show();
 				$('.update-data-modal').hide();
-                $('.reset-data-modal').hide();
+				$('.reset-data-modal').hide();
 				resetForm();
+				actionInput();
 			});
 			$(document).on('click', '.save-data-modal', function(e) {
 				e.preventDefault();

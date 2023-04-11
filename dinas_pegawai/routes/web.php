@@ -9,8 +9,6 @@ use App\Http\Controllers\MasterEmployeeController;
 use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\ApprovalServicesController;
 
-use Illuminate\Support\Facades\Session;
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -29,9 +27,7 @@ Route::get('/reset', function() {
     $status3 = Artisan::call('cache:clear');
     $status4 = Artisan::call('view:clear');
     $status5 = Artisan::call('optimize:clear');
-    return redirect()
-        ->back()
-        ->with('info', 'Data Cache telah dibersihkan.');
+    return redirect()->back()->with('info', 'Data Cache telah dibersihkan.');
 });
 /* Login & Logout */
 Route::controller(LoginController::class)->group(function () {

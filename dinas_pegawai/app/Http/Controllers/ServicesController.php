@@ -49,12 +49,13 @@ class ServicesController extends Controller
             $dataServiceArray['created_at'] = $dataService['created_at'];
             $dataServiceArray['created_by_nama'] = $dataService['created_by_nama'];
             $cityFromAndTo = $dataService['lokasi_asal'] . ' -> ' . $dataService['lokasi_tujuan'];
-            $dateFromAndTo = $dataService['tanggal_berangkat'] . ' -> ' . $dataService['tanggal_pulang'];
+            $dateFromAndTo = date('l, Y-m-d', strtotime($dataService['tanggal_berangkat'])) . ' -> ' . date('l, Y-m-d', strtotime($dataService['tanggal_pulang']));
             $viewStatus = View::make('components.trx.services.status', $dataServiceArray);
             $createdAt = View::make('components.trx.services.created', $dataServiceArray);
-            $viewAction = View::make('components.trx.services.view-action', $dataServiceArray);
-            $editAction = View::make('components.trx.services.edit-action', $dataServiceArray);
-            $deleteAction = View::make('components.trx.services.delete-action', $dataServiceArray);
+            // $viewAction = View::make('components.trx.services.view-action', $dataServiceArray);
+            // $editAction = View::make('components.trx.services.edit-action', $dataServiceArray);
+            // $deleteAction = View::make('components.trx.services.delete-action', $dataServiceArray);
+            $action = View::make('components.trx.services.action', $dataServiceArray);
             $arrayService[] = [
                 'index' => $key+1,
                 'kota' => $cityFromAndTo,
@@ -62,9 +63,10 @@ class ServicesController extends Controller
                 'keterangan' => $dataService['maksud'],
                 'status' => "$viewStatus",
                 'created_at' => "$createdAt",
-                'lihat' => "$viewAction",
-                'edit' => "$editAction",
-                'hapus' => "$deleteAction",
+                // 'lihat' => "$viewAction",
+                // 'edit' => "$editAction",
+                // 'hapus' => "$deleteAction",
+                'aksi' => "$action",
                 'code' => 1,
             ];
         }
@@ -152,6 +154,12 @@ class ServicesController extends Controller
     {
         $response = Http::get($this->servicesFormEndPoint.'/'.$id);
         $data = json_decode($response->getBody(), true);
+        $responseFirstCity = Http::get($this->locationFromEndPoint.'/'.$data['lokasi_id_asal']);
+        $dataFirstCity = json_decode($responseFirstCity->getBody(), true);
+        $dataLocationFirstCity = $dataFirstCity;
+        $responseLastCity = Http::get($this->locationFromEndPoint.'/'.$data['lokasi_id_tujuan']);
+        $dataLastCity = json_decode($responseLastCity->getBody(), true);
+        $dataLocationLastCity = $dataLastCity;
         $arrayStaffById = [
             'code' => 1,
             'id' => $data['id'],
@@ -159,9 +167,9 @@ class ServicesController extends Controller
             'staff' => $data['nama_pegawai'],
             'start_date' => $data['tanggal_berangkat'],
             'end_date' => $data['tanggal_pulang'],
-            'id_first_city' => $data['lokasi_id_asal'],
+            'id_first_city' => $data['lokasi_id_asal'].'/'.$dataLocationFirstCity['lat'].'/'.$dataLocationFirstCity['lon'],
             'first_city' => $data['lokasi_asal'],
-            'id_last_city' => $data['lokasi_id_tujuan'],
+            'id_last_city' => $data['lokasi_id_tujuan'].'/'.$dataLocationLastCity['lat'].'/'.$dataLocationLastCity['lon'],
             'last_city' => $data['lokasi_tujuan'],
             'service_long' => $data['lama_hari'],
             'service_distance' => $data['jarak'],
