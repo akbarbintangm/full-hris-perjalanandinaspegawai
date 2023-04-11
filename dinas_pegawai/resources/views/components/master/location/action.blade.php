@@ -1,3 +1,3 @@
-<button class="text-light btn bg-primary" id="actionDropdown-{{ $id }}" type="button" data-bs-toggle="modal" data-bs-target="#modalShow">
-    Aksi
-</button>
+<button class="btn btn-success text-light font-weight-bold view-data" data-bs-target="#modalShow" data-bs-toggle="modal" data-id="{{ $id }}" data-type="view" type="button"><i class="fa fa-eye font-weight-bold h-4"></i></button>
+<button class="btn btn-primary text-light font-weight-bold edit-data" data-bs-target="#modalShow" data-bs-toggle="modal" data-id="{{ $id }}" data-type="edit" type="button"><i class="fa fa-edit font-weight-bold h-4"></i></button>
+<button class="btn btn-warning text-light font-weight-bold delete-data" data-id="{{ $id }}" data-type="delete" type="button"><i class="fa fa-trash font-weight-bold h-4"></i></button>

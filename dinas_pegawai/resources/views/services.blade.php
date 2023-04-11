@@ -41,9 +41,6 @@
 										<h5 class="font-weight-bolder count-total-dinas">
 											0
 										</h5>
-										{{-- <p class="mb-0">
-                                            <span class="text-success font-weight-bolder text-sm">+55%</span> since yesterday
-                                        </p> --}}
 									</div>
 								</div>
 								<div class="col-4 text-center">
@@ -95,7 +92,6 @@
 				<div class="modal-body">
 					<div class="row">
 						<div class="col-lg old-data" data-id="0">
-							<label class="form-label h-5">Data Lama</label>
 							<div class="row">
 								<label class="form-label">Nama Pegawai</label>
 								<div class="col-lg mt-1">
@@ -154,7 +150,6 @@
 							</div>
 						</div>
 						<div class="col-lg add-or-edit-data">
-							<label class="form-label h-5">Data Baru</label>
 							<div class="row">
 								<label class="form-label">Nama Pegawai</label>
 								<div class="col-lg mt-1">
@@ -470,24 +465,6 @@
 								orderable: false,
 								searchable: false
 							},
-							/* {
-								data: 'lihat',
-								name: 'lihat',
-								orderable: false,
-								searchable: false
-							},
-							{
-								data: 'edit',
-								name: 'edit',
-								orderable: false,
-								searchable: false
-							},
-							{
-								data: 'hapus',
-								name: 'hapus',
-								orderable: false,
-								searchable: false
-							}, */
 						]
 					});
 				},
@@ -708,7 +685,6 @@
 				$('.old-data').show();
 				$('.old-data').attr('data-id', id);
 				$('.add-or-edit-data').hide();
-				$('.modal-dialog');
 				$('.save-data-modal').hide();
 				$('.update-data-modal').hide();
 				$('.reset-data-modal').hide();
@@ -727,19 +703,16 @@
 				$('.old-data').hide();
 				$('.old-data').attr('data-id', id);
 				$('.add-or-edit-data').show();
-				$('.modal-dialog');
 				$('.save-data-modal').hide();
 				$('.update-data-modal').show();
 				$('.reset-data-modal').show();
 				resetForm();
 				reloadEditView(id);
-				// actionInput();
 			});
 			$(document).on('click', '.add-data', function(e) {
 				e.preventDefault();
 				$('.old-data').hide().removeAttr('data-id');
 				$('.add-or-edit-data').show();
-				$('.modal-dialog');
 				$('.save-data-modal').show();
 				$('.update-data-modal').hide();
 				$('.reset-data-modal').hide();

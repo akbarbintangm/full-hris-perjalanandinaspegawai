@@ -1,1 +1,0 @@
-<button class="btn btn-warning text-light font-weight-bold delete-data" {{-- data-bs-target="#modalShow" data-bs-toggle="modal" --}} data-id="{{ $id }}" data-type="delete" type="button"><i class="fa fa-trash"></i> Hapus</button>

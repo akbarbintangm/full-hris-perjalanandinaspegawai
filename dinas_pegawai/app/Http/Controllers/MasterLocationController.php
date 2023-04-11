@@ -2,28 +2,44 @@
 
 namespace App\Http\Controllers;
 
-use DataTables;
-use App\Models\MasterLocation;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use Illuminate\Routing\Redirector;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\View;
+use GuzzleHttp\Client;
 
 class MasterLocationController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
+    public function idp() {
+        $this->idp = Session::get('id');
+        return $this->idp;
+    }
+
     public function index()
     {
+        if (Session::has('token')) {
+        } else {
+            return redirect()->route('auth-login')->with(['warning' => 'Anda harus Login terlebih dahulu.']);
+        }
         return view('locations');
+    }
+
+    public function count_location(Request $request)
+    {
+        $response = Http::get($this->locationEndPoint.'?limit=100000&sort=id&order=desc');
+        $data = json_decode($response->getBody(), true);
+        $dataLocation = count($data['data']);
+        return json_encode(['code' => 1, 'count' => $dataLocation]);
     }
 
     public function all_location(Request $request)
     {
-        $response = Http::get($this->locationEndPoint);
+        $response = Http::get($this->locationEndPoint.'?limit=100000&sort=id&order=desc');
         $data = json_decode($response->getBody(), true);
         $dataLocations = $data['data'];
         $arrayLocation = [];
@@ -53,69 +69,95 @@ class MasterLocationController extends Controller
         return json_encode($arrayLocation);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
+    public function add_location(Request $request)
     {
-        //
+        if ($request['nama_kota'] != null && $request['kab_kota'] != null && $request['provinsi'] != null && $request['pulau'] != null && $request['negara'] != null && $request['isln'] != null && $request['latitude'] != null && $request['longitude'] != null && $request['active'] != null) {
+            $client = new Client();
+            $response = $client->request('POST', 'http://libra.akhdani.net:54125/api/master/lokasi/', [
+                'form_params' => [
+                    'nama' => $request['nama_kota'],
+                    'kabkota' => $request['kab_kota'],
+                    'provinsi' => $request['provinsi'],
+                    'pulau' => $request['pulau'],
+                    'negara' => $request['negara'],
+                    'isln' => $request['isln'],
+                    'lat' => $request['latitude'],
+                    'lon' => $request['longitude'],
+                    'isactive' => $request['active'],
+                    // 'created_by_user_id' => MasterLocationController::idp(),
+                ],
+            ]);
+            $responseReply = json_decode($response->getBody(), true);
+            if ($responseReply) {
+                return json_encode(['code' => 1, 'message' => 'Lokasi berhasil disimpan!']);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Lokasi gagal disimpan!']);
+            }
+        } else {
+            return json_encode(['code' => 2, 'message' => 'Lokasi tidak boleh kosong!']);
+        }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
-    public function store(Request $request)
+    public function fetch_location(Request $request, $id)
     {
-        //
+        $response = Http::get($this->locationFromEndPoint.'/'.$id);
+        $data = json_decode($response->getBody(), true);
+        $arrayStaffById = [
+            // 'created' => $data['created_at'],
+            // 'updated' => $data['updated_at'],
+            // 'deleted' => $data['deleted_at'],
+            'code' => 1,
+            'id' => $data['id'],
+            'nama' => $data['nama'],
+            'negara' => $data['negara'],
+            'provinsi' => $data['provinsi'],
+            'kab_kota' => $data['kabkota'],
+            'pulau' => $data['pulau'],
+            'isln' => $data['isln'],
+            'active' => $data['isactive'],
+            'latitude' => $data['lat'],
+            'longitude' => $data['lon'],
+        ];
+        return json_encode($arrayStaffById);
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\MasterLocation  $masterLocation
-     * @return \Illuminate\Http\Response
-     */
-    public function show(MasterLocation $masterLocation)
+    public function update_location(Request $request, $id)
     {
-        //
+        if ($request['nama_kota'] != null && $request['kab_kota'] != null && $request['provinsi'] != null && $request['pulau'] != null && $request['negara'] != null && $request['isln'] != null && $request['latitude'] != null && $request['longitude'] != null && $request['active'] != null) {
+            $client = new Client();
+            $response = $client->request('PUT', 'http://libra.akhdani.net:54125/api/master/lokasi/'.$id, [
+                'form_params' => [
+                    'nama' => $request['nama_kota'],
+                    'kabkota' => $request['kab_kota'],
+                    'provinsi' => $request['provinsi'],
+                    'pulau' => $request['pulau'],
+                    'negara' => $request['negara'],
+                    'isln' => $request['isln'],
+                    'lat' => $request['latitude'],
+                    'lon' => $request['longitude'],
+                    'isactive' => $request['active'],
+                ],
+            ]);
+            $responseReply = json_decode($response->getBody(), true);
+            if ($responseReply) {
+                return json_encode(['code' => 1, 'message' => 'Lokasi berhasil diupdate!']);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Lokasi gagal diupdate!']);
+            }
+        } else {
+            return json_encode(['code' => 2, 'message' => 'Lokasi tidak boleh kosong!']);
+        }
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\MasterLocation  $masterLocation
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(MasterLocation $masterLocation)
+    public function delete_location(Request $request, $id)
     {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\MasterLocation  $masterLocation
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, MasterLocation $masterLocation)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\MasterLocation  $masterLocation
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(MasterLocation $masterLocation)
-    {
-        //
+        $client = new Client();
+        $response = $client->request('DELETE', 'http://libra.akhdani.net:54125/api/master/lokasi/'.$id);
+        $responseReply = json_decode($response->getBody(), true);
+        if ($responseReply) {
+            return json_encode(['code' => 1, 'message' => 'Lokasi berhasil dihapus!']);
+        } else {
+            return json_encode(['code' => 0, 'message' => 'Lokasi gagal dihapus!']);
+        }
     }
 }

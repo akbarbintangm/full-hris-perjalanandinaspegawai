@@ -52,9 +52,6 @@ class ServicesController extends Controller
             $dateFromAndTo = date('l, Y-m-d', strtotime($dataService['tanggal_berangkat'])) . ' -> ' . date('l, Y-m-d', strtotime($dataService['tanggal_pulang']));
             $viewStatus = View::make('components.trx.services.status', $dataServiceArray);
             $createdAt = View::make('components.trx.services.created', $dataServiceArray);
-            // $viewAction = View::make('components.trx.services.view-action', $dataServiceArray);
-            // $editAction = View::make('components.trx.services.edit-action', $dataServiceArray);
-            // $deleteAction = View::make('components.trx.services.delete-action', $dataServiceArray);
             $action = View::make('components.trx.services.action', $dataServiceArray);
             $arrayService[] = [
                 'index' => $key+1,
@@ -63,9 +60,6 @@ class ServicesController extends Controller
                 'keterangan' => $dataService['maksud'],
                 'status' => "$viewStatus",
                 'created_at' => "$createdAt",
-                // 'lihat' => "$viewAction",
-                // 'edit' => "$editAction",
-                // 'hapus' => "$deleteAction",
                 'aksi' => "$action",
                 'code' => 1,
             ];

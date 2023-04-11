@@ -1,1 +1,0 @@
-<button class="btn btn-success text-light font-weight-bold view-data" data-bs-target="#modalShow" data-bs-toggle="modal" data-id="{{ $id }}" data-type="view" type="button"><i class="fa fa-eye"></i> Lihat</button>
